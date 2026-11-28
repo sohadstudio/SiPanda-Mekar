@@ -1922,16 +1922,42 @@
 
       refreshIcons();
     }
+function getEmbeddablePdfUrl(rawUrl) {
+      if (!rawUrl) return "";
+      const url = String(rawUrl).trim();
+      if (!url) return "";
 
-    function openPdfPreview(id) {
+      const fileMatch = url.match(/drive\.google\.com\/file\/d\/([a-zA-Z0-9_-]+)/);
+      if (fileMatch && fileMatch[1]) {
+        return `https://drive.google.com/file/d/${fileMatch[1]}/preview`;
+      }
+
+      const idMatch = url.match(/[?&]id=([a-zA-Z0-9_-]+)/);
+      if (idMatch && idMatch[1] && url.includes("drive.google.com")) {
+        return `https://drive.google.com/file/d/${idMatch[1]}/preview`;
+      }
+
+      return url;
+    }
+  function openPdfPreview(id) {
       try {
         const record = MARRIAGE_DATABASE.find(m => String(m.id) === String(id));
         const body = document.getElementById("pdf-preview-body");
         const modal = document.getElementById("pdf-preview-modal");
+        const card = document.getElementById("pdf-preview-card");
         const dlBtn = document.getElementById("modal-download-pdf-btn");
         if (!record || !body || !modal) return;
 
-        body.innerHTML = `
+        const rawPdfUrl = String(record.pdfUrl || "").trim();
+        const embedUrl = getEmbeddablePdfUrl(rawPdfUrl);
+        const hasPdf = Boolean(embedUrl);
+
+        if (card) {
+          card.classList.toggle("max-w-lg", !hasPdf);
+          card.classList.toggle("max-w-3xl", hasPdf);
+        }
+
+        const infoCardHtml = `
           <div class="bg-white p-4 sm:p-5 rounded-2xl border border-slate-200 space-y-3 text-slate-800">
             <div class="text-center border-b-2 border-[#1B5E20] pb-2.5">
               <p class="text-[10px] font-bold uppercase tracking-wider text-slate-500">Kementerian Agama RI</p>
@@ -1939,23 +1965,43 @@
             </div>
             <div class="text-center">
               <h4 class="text-xs font-extrabold uppercase">Bukti Pencatatan &amp; Arsip Nikah</h4>
-              <p class="text-[11px] font-bold text-[#2c6a46] mt-0.5">No. Akta: ${record.noAkta}</p>
+              <p class="text-[11px] font-bold text-[#2c6a46] mt-0.5">No. Akta: ${record.noAkta || "-"}</p>
             </div>
             <div class="space-y-2 border-t border-slate-100 pt-2">
-              <div class="flex justify-between gap-2"><span class="text-slate-500">Nama Suami</span><span class="font-bold text-right">${record.suami}</span></div>
-              <div class="flex justify-between gap-2"><span class="text-slate-500">Nama Istri</span><span class="font-bold text-right">${record.istri}</span></div>
-              <div class="flex justify-between gap-2"><span class="text-slate-500">Tanggal Akad</span><span class="font-bold text-right">${record.tglAkad}</span></div>
-              <div class="flex justify-between gap-2"><span class="text-slate-500">Lokasi Akad</span><span class="font-bold text-right">${record.lokasiAkad}</span></div>
-              <div class="flex justify-between gap-2"><span class="text-slate-500">Penghulu</span><span class="font-bold text-right">${record.penghulu}</span></div>
-              <div class="flex justify-between gap-2"><span class="text-slate-500">Status</span><span class="font-extrabold text-[#1B5E20] text-right">${record.status}</span></div>
+              <div class="flex justify-between gap-2"><span class="text-slate-500">Nama Suami</span><span class="font-bold text-right">${record.suami || "-"}</span></div>
+              <div class="flex justify-between gap-2"><span class="text-slate-500">Nama Istri</span><span class="font-bold text-right">${record.istri || "-"}</span></div>
+              <div class="flex justify-between gap-2"><span class="text-slate-500">Tanggal Akad</span><span class="font-bold text-right">${record.tglAkad || "-"}</span></div>
+              <div class="flex justify-between gap-2"><span class="text-slate-500">Lokasi Akad</span><span class="font-bold text-right">${record.lokasiAkad || "-"}</span></div>
+              <div class="flex justify-between gap-2"><span class="text-slate-500">Penghulu</span><span class="font-bold text-right">${record.penghulu || "-"}</span></div>
+              <div class="flex justify-between gap-2"><span class="text-slate-500">Status</span><span class="font-extrabold text-[#1B5E20] text-right">${record.status || "-"}</span></div>
               ${
-                record.pdfUrl && !String(record.pdfUrl).startsWith("data:")
-                  ? `<div class="flex justify-between gap-2"><span class="text-slate-500">Arsip Drive</span><a href="${record.pdfUrl}" target="_blank" rel="noopener noreferrer" class="font-bold text-[#1B5E20] underline text-right">Buka File PDF</a></div>`
+                rawPdfUrl && !rawPdfUrl.startsWith("data:")
+                  ? `<div class="flex justify-between gap-2"><span class="text-slate-500">Arsip Drive</span><a href="${rawPdfUrl}" target="_blank" rel="noopener noreferrer" class="font-bold text-[#1B5E20] underline text-right">Buka File PDF</a></div>`
                   : ""
               }
             </div>
           </div>
         `;
+
+        body.innerHTML = hasPdf
+          ? `
+            <div class="rounded-2xl overflow-hidden border border-slate-200 bg-slate-900">
+              <iframe
+                src="${embedUrl}"
+                class="w-full h-[55vh] min-h-[340px] border-0 bg-white"
+                allow="autoplay"
+                loading="lazy"
+                title="Pratinjau PDF Arsip Nikah"
+              ></iframe>
+            </div>
+            ${infoCardHtml}
+          `
+          : `
+            ${infoCardHtml}
+            <div class="rounded-xl bg-amber-50 border border-amber-200 px-3.5 py-2.5 text-amber-800 text-[11px]">
+              File PDF belum tersedia untuk arsip ini. Menampilkan ringkasan data arsip.
+            </div>
+          `;
 
         if (dlBtn) {
           dlBtn.onclick = () => downloadMarriagePdf(record.id);
