@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>SiPanda Mekar - KUA Kec. Mekar Baru</title>
   <link rel="icon" type="image/png" href="https://upload.wikimedia.org/wikipedia/commons/9/9a/Kementerian_Agama_new_logo.png" />
-  <meta name="description" content="Sistem Pencatatan dan Arsip Nikah Digital Mekar Baru - KUA Kecamatan Mekar Baru, Kabupaten Tangerang" />
+  <meta name="description" content="Sistem Pencatatan dan Arsip Nikah & Waqaf Digital Mekar Baru - KUA Kecamatan Mekar Baru, Kabupaten Tangerang" />
 
   <!-- Google Fonts: Plus Jakarta Sans -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -22,7 +22,6 @@
   <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 
   <script>
-    // Konfigurasi tema Tailwind dengan palet hijau KUA/Kemenag
     tailwind.config = {
       theme: {
         extend: {
@@ -118,7 +117,7 @@
   <div class="w-full max-w-2xl mx-auto min-h-screen bg-[#f7faf8] shadow-xl shadow-green-950/10 flex flex-col relative pb-24">
 
     <!-- ===================================================================
-         HEADER HIJAU KUA KEC. MEKAR BARU
+         HEADER HIJAU KUA MEKAR BARU
     =================================================================== -->
     <header class="bg-gradient-to-br from-[#1B5E20] via-[#2c6a46] to-[#2E7D32] text-white pt-6 pb-24 px-4 sm:px-6 rounded-b-[2rem] kua-pattern relative overflow-hidden">
       <div class="absolute -right-10 -top-10 w-40 h-40 rounded-full bg-white/10 blur-2xl pointer-events-none"></div>
@@ -126,43 +125,31 @@
 
       <div class="flex items-center justify-between gap-3 relative z-10">
         <div onclick="navigateTo('beranda')" class="flex items-center gap-3 cursor-pointer min-w-0">
-          <!-- Logo SVG KUA / Rub El Hizb -->
-          <div class="w-11 h-11 rounded-2xl bg-white/15 backdrop-blur-sm border border-white/25 flex items-center justify-center shrink-0">
-            <svg viewBox="0 0 64 64" class="w-7 h-7" fill="none" xmlns="http://www.w3.org/2000/svg">
-              <polygon points="32,5 39,15 51,13 49,25 59,32 49,39 51,51 39,49 32,59 25,49 13,51 15,39 5,32 15,25 13,13 25,15" fill="#fde68a" fill-opacity="0.2" stroke="#fde68a" stroke-width="2.5"/>
-              <path d="M22 40C22 34 27 31 32 34C37 31 42 34 42 40V44C37 41 32 44 32 44C32 44 27 41 22 44V40Z" fill="#ffffff"/>
-              <circle cx="32" cy="22" r="4.5" fill="#fde68a"/>
-            </svg>
+          <!-- Logo Kementerian Agama RI -->
+          <div class="w-12 h-12 rounded-2xl bg-white/15 backdrop-blur-sm border border-white/25 p-1.5 flex items-center justify-center shrink-0">
+            <img
+              src="https://upload.wikimedia.org/wikipedia/commons/9/9a/Kementerian_Agama_new_logo.png"
+              alt="Logo Kementerian Agama RI"
+              class="w-full h-full object-contain"
+            />
           </div>
           <div class="min-w-0">
             <div class="flex items-center gap-2 flex-wrap">
-              <h1 class="text-lg sm:text-xl font-extrabold tracking-tight leading-none text-white truncate">SIPANDA MEKAR</h1>
-              <span class="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-amber-400/20 text-amber-200 border border-amber-300/30">KUA</span>
+              <h1 class="text-lg sm:text-xl font-extrabold tracking-tight leading-none text-white truncate">KUA MEKAR BARU</h1>
+              <span class="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-amber-400/20 text-amber-200 border border-amber-300/30">KAB. TANGERANG</span>
             </div>
-            <p class="text-xs text-green-100/95 font-medium mt-1 truncate">KUA Kec. Mekar Baru, Kab. Tangerang</p>
+            <p class="text-xs text-green-100/95 font-medium mt-1 truncate">ID KUA: 123456</p>
           </div>
-        </div>
-
-        <div class="flex items-center gap-1.5 shrink-0">
-          <button type="button" onclick="manualSyncSheets()" title="Sinkronkan ulang dari Google Sheets" class="px-2.5 py-2 rounded-xl bg-white/10 hover:bg-white/20 active:scale-95 transition border border-white/20 text-xs font-semibold flex items-center gap-1.5">
-            <i data-lucide="refresh-cw" id="header-sync-icon" class="w-3.5 h-3.5 text-emerald-200"></i>
-            <span class="hidden sm:inline" id="header-sync-text">Sheets</span>
-          </button>
-
-          <button type="button" onclick="openSourceModal()" class="px-3 py-2 rounded-xl bg-white/10 hover:bg-white/20 active:scale-95 transition border border-white/20 text-xs font-semibold flex items-center gap-1.5">
-            <i data-lucide="code-2" class="w-4 h-4 text-amber-300"></i>
-            <span class="hidden sm:inline">Kode HTML</span>
-          </button>
         </div>
       </div>
 
-      <div class="mt-5 relative z-10 flex items-end justify-between gap-2">
-        <div>
-          <p class="text-xs text-green-100/90 font-medium">Assalamu'alaikum Warahmatullahi Wabarakatuh</p>
-          <h2 class="text-base sm:text-lg font-bold text-white mt-0.5 leading-snug">
-            Sistem Pencatatan dan Arsip Nikah &amp; Waqaf Digital Mekar Baru
-          </h2>
-        </div>
+      <div class="mt-5 relative z-10">
+        <h2 class="text-lg sm:text-xl font-extrabold text-white leading-snug tracking-tight">
+          Selamat Datang di SiPanda Mekar
+        </h2>
+        <p class="text-xs text-green-100/90 font-medium mt-1 leading-relaxed">
+          Sistem Pencatatan dan Arsip Nikah &amp; Waqaf Digital Mekar Baru
+        </p>
       </div>
     </header>
 
@@ -223,16 +210,13 @@
           </div>
         </div>
 
-        <!-- Menu Utama Layanan (Urutan: 1. Data Pernikahan, 2. Kalkulator Zakat, 3. Daftar Pegawai, 4. Waqaf, 5. Tanya KUA, 6. Login Pegawai) -->
+        <!-- Menu Utama Layanan -->
         <div class="bg-white rounded-3xl p-4 sm:p-5 shadow-lg shadow-green-950/5 border border-slate-100 space-y-4">
           <div class="flex items-center justify-between gap-2">
             <div>
               <h3 class="text-base font-extrabold text-slate-900">Menu Utama Layanan</h3>
               <p class="text-xs text-slate-500">Layanan publik dan pengelolaan internal KUA Kec. Mekar Baru</p>
             </div>
-            <span id="sheets-connection-pill" class="text-[10px] font-bold px-2.5 py-1 rounded-full bg-[#f1f9f4] text-[#1B5E20] border border-green-800/15 shrink-0">
-              Terhubung Sheets
-            </span>
           </div>
 
           <div class="grid grid-cols-3 gap-2.5 sm:gap-3">
@@ -263,7 +247,7 @@
               <span class="text-[10px] text-slate-500 mt-0.5">Struktur KUA</span>
             </button>
 
-            <!-- 4. Waqaf (Urutan ke-4) -->
+            <!-- 4. Waqaf -->
             <button type="button" onclick="navigateTo('waqaf')" class="group flex flex-col items-center text-center p-3 sm:p-3.5 rounded-2xl bg-[#f7faf8] hover:bg-[#f1f9f4] border border-slate-200/80 hover:border-[#2E7D32]/40 transition active:scale-95">
               <div class="w-12 h-12 rounded-2xl bg-teal-100 text-teal-800 flex items-center justify-center group-hover:scale-105 transition-transform">
                 <i data-lucide="landmark" class="w-6 h-6"></i>
@@ -299,10 +283,6 @@
         <div class="bg-white rounded-3xl p-4 sm:p-5 shadow-sm border border-slate-100 space-y-3">
           <div class="flex items-center justify-between">
             <h3 class="text-sm font-extrabold text-slate-900">Profil Pelayanan KUA Mekar Baru</h3>
-            <button type="button" onclick="navigateTo('waqaf')" class="text-xs font-bold text-[#1B5E20] hover:underline flex items-center gap-1">
-              <span>Arsip Waqaf</span>
-              <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
-            </button>
           </div>
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs">
             <div class="p-3 rounded-2xl bg-[#f1f9f4] border border-[#2c6a46]/15">
@@ -689,7 +669,6 @@
           </div>
 
           <form id="whatsapp-consult-form" onsubmit="sendConsultToWhatsApp(event)" class="space-y-4">
-            <!-- Bagian 1: Kategori -->
             <div>
               <label for="consult-category" class="block text-xs font-extrabold uppercase tracking-wider text-slate-700 mb-1.5">
                 1. Kategori Pertanyaan
@@ -702,7 +681,6 @@
               </select>
             </div>
 
-            <!-- Opsional: Nama & No HP -->
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <div>
                 <label for="consult-name" class="block text-xs font-bold text-slate-700 mb-1">Nama Penanya (Opsional)</label>
@@ -714,7 +692,6 @@
               </div>
             </div>
 
-            <!-- Bagian 2: Deskripsi Masalah -->
             <div>
               <label for="consult-description" class="block text-xs font-extrabold uppercase tracking-wider text-slate-700 mb-1.5">
                 2. Deskripsi Masalah / Pertanyaan
@@ -763,7 +740,7 @@
           <form onsubmit="handleStaffLogin(event)" class="space-y-3 max-w-md mx-auto">
             <div>
               <label for="login-username" class="block text-xs font-bold text-slate-700 mb-1">Username atau NIP Pegawai</label>
-              <input type="text" id="login-username" required placeholder="Contoh: jokowi atau NIP pegawai" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-xs sm:text-sm font-semibold focus:border-[#1B5E20] focus:outline-none" />
+              <input type="text" id="login-username" required placeholder="Masukkan username atau NIP pegawai" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-xs sm:text-sm font-semibold focus:border-[#1B5E20] focus:outline-none" />
             </div>
 
             <div>
@@ -771,14 +748,9 @@
               <input type="password" id="login-pin" required placeholder="Masukkan PIN" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-xs sm:text-sm font-semibold focus:border-[#1B5E20] focus:outline-none" />
             </div>
 
-            <div class="p-3 rounded-xl bg-slate-50 border border-slate-200/80 text-[11px] text-slate-600 space-y-1">
-              <p>Gunakan <strong class="text-slate-900">username</strong> atau <strong class="text-slate-900">NIP</strong> beserta <strong class="text-slate-900">PIN</strong> yang terdaftar pada tab <code class="font-bold text-[#1B5E20]">pegawai</code> di Google Sheets.</p>
-              <p class="text-slate-500">Contoh: <code class="font-semibold text-slate-800">jokowi</code> / PIN: <code class="font-semibold text-slate-800">123456</code></p>
-            </div>
-
             <button type="submit" class="w-full py-3 rounded-2xl bg-[#1B5E20] hover:bg-[#2E7D32] text-white text-xs sm:text-sm font-bold shadow-md flex items-center justify-center gap-2 transition">
               <i data-lucide="log-in" class="w-4 h-4"></i>
-              <span>Masuk Kelola Arsip</span>
+              <span>Masuk</span>
             </button>
           </form>
         </div>
@@ -802,11 +774,7 @@
             <div class="flex items-center gap-2 flex-wrap">
               <button type="button" onclick="manualSyncSheets()" class="px-3 py-2 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-[#1B5E20] border border-[#2c6a46]/20 text-xs font-bold flex items-center gap-1.5 transition">
                 <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i>
-                <span>Muat Ulang Sheets</span>
-              </button>
-              <button type="button" onclick="openAppsScriptModal()" class="px-3 py-2 rounded-xl bg-[#f1f9f4] hover:bg-[#d8eedf] text-[#1B5E20] border border-[#2c6a46]/20 text-xs font-bold flex items-center gap-1.5 transition">
-                <i data-lucide="database" class="w-3.5 h-3.5"></i>
-                <span>Kode Sheets</span>
+                <span>Muat Ulang</span>
               </button>
               <button type="button" onclick="handleStaffLogout()" class="px-3 py-2 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 text-xs font-bold flex items-center gap-1.5 transition">
                 <i data-lucide="log-out" class="w-3.5 h-3.5"></i>
@@ -877,9 +845,11 @@
                     </datalist>
                   </div>
                   <div>
-                    <label for="input-penghulu" class="block text-xs font-bold text-slate-700 mb-1">Penghulu *</label>
-                    <input type="text" id="input-penghulu" list="penghulu-suggestions" required placeholder="Nama penghulu" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-xs font-semibold focus:border-[#1B5E20] focus:outline-none" />
-                    <datalist id="penghulu-suggestions"></datalist>
+                    <label for="input-penghulu-select" class="block text-xs font-bold text-slate-700 mb-1">Penghulu *</label>
+                    <select id="input-penghulu-select" onchange="onPenghuluSelectChange()" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-slate-50 text-xs font-semibold focus:border-[#1B5E20] focus:bg-white focus:outline-none">
+                      <option value="">-- Pilih Nama Penghulu --</option>
+                    </select>
+                    <input type="text" id="input-penghulu" required placeholder="Ketik nama penghulu" class="hidden mt-2 w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-xs font-semibold focus:border-[#1B5E20] focus:outline-none" />
                   </div>
                 </div>
 
@@ -1043,7 +1013,7 @@
     </main>
 
     <!-- ===================================================================
-         BOTTOM NAVIGATION BAR (SINKRON DENGAN MENU UTAMA + BERANDA)
+         BOTTOM NAVIGATION BAR
     =================================================================== -->
     <nav aria-label="Navigasi Utama" class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-2xl bg-white/95 backdrop-blur-md border-t border-slate-200/80 px-1 py-1.5 z-40">
       <div class="grid grid-cols-7 gap-0.5">
@@ -1116,148 +1086,6 @@
     </div>
   </div>
 
-  <!-- =====================================================================
-       MODAL SALIN / UNDUH KODE HTML
-  ===================================================================== -->
-  <div id="source-code-modal" class="fixed inset-0 bg-slate-950/60 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
-    <div class="bg-white rounded-3xl w-full max-w-lg p-5 shadow-2xl space-y-4">
-      <div class="flex items-center justify-between">
-        <div>
-          <h3 class="text-base font-extrabold text-slate-900">Kode Sumber SIPANDA MEKAR</h3>
-          <p class="text-xs text-slate-500">Satu file <code class="font-bold text-[#1B5E20]">index.html</code> tersinkron ke Google Apps Script.</p>
-        </div>
-        <button type="button" onclick="closeSourceModal()" class="p-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-600">
-          <i data-lucide="x" class="w-4 h-4"></i>
-        </button>
-      </div>
-
-      <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-        <button type="button" onclick="copyFullHtmlCode()" class="py-3 px-4 rounded-2xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold flex items-center justify-center gap-2 transition">
-          <i data-lucide="copy" class="w-4 h-4 text-amber-300"></i>
-          <span id="copy-code-text">Salin Kode HTML</span>
-        </button>
-        <button type="button" onclick="downloadFullHtmlFile()" class="py-3 px-4 rounded-2xl bg-[#1B5E20] hover:bg-[#2E7D32] text-white text-xs font-bold flex items-center justify-center gap-2 transition">
-          <i data-lucide="file-down" class="w-4 h-4"></i>
-          <span>Unduh index.html</span>
-        </button>
-      </div>
-    </div>
-  </div>
-
-  <!-- =====================================================================
-       MODAL KODE GOOGLE APPS SCRIPT (doGet & doPost)
-  ===================================================================== -->
-  <div id="apps-script-modal" class="fixed inset-0 bg-slate-950/60 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
-    <div class="bg-white rounded-3xl w-full max-w-xl max-h-[88vh] flex flex-col p-5 shadow-2xl space-y-3">
-      <div class="flex items-center justify-between">
-        <div>
-          <h3 class="text-base font-extrabold text-slate-900">Google Apps Script (doGet &amp; doPost)</h3>
-          <p class="text-xs text-slate-500">Kode backend yang tersinkron dengan Spreadsheet SIPANDA MEKAR.</p>
-        </div>
-        <button type="button" onclick="closeAppsScriptModal()" class="p-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-600">
-          <i data-lucide="x" class="w-4 h-4"></i>
-        </button>
-      </div>
-
-      <pre id="apps-script-code" class="p-3.5 rounded-2xl bg-slate-900 text-emerald-200 text-[11px] overflow-auto flex-1 leading-relaxed">const SS = SpreadsheetApp.getActiveSpreadsheet();
-
-function doGet(e) {
-  const action = (e &amp;&amp; e.parameter &amp;&amp; e.parameter.action) ? e.parameter.action : 'all';
-  try {
-    if (action === 'pernikahan') {
-      return jsonResponse({ ok: true, data: getRows('pernikahan') });
-    }
-    if (action === 'pegawai') {
-      const rows = getRows('pegawai').sort((a, b) =&gt; Number(a.urutan || 99) - Number(b.urutan || 99));
-      return jsonResponse({ ok: true, data: rows });
-    }
-    if (action === 'waqaf') {
-      return jsonResponse({ ok: true, data: getRows('waqaf') });
-    }
-    const pernikahan = getRows('pernikahan');
-    const pegawai = getRows('pegawai').sort((a, b) =&gt; Number(a.urutan || 99) - Number(b.urutan || 99));
-    const waqaf = getRows('waqaf');
-    return jsonResponse({ ok: true, pernikahan, pegawai, waqaf });
-  } catch (err) {
-    return jsonResponse({ ok: false, error: err.message });
-  }
-}
-
-function doPost(e) {
-  try {
-    const rawContents = (e &amp;&amp; e.postData &amp;&amp; e.postData.contents) ? e.postData.contents : '{}';
-    const body = JSON.parse(rawContents);
-    const sheetName = body.sheet || 'pernikahan';
-    const action = body.action || 'add';
-    const sheet = SS.getSheetByName(sheetName);
-    if (!sheet) return jsonResponse({ ok: false, error: 'Sheet ' + sheetName + ' tidak ditemukan' });
-
-    const headers = sheet.getRange(1, 1, 1, sheet.getLastColumn()).getValues()[0].map(h =&gt; String(h).trim());
-
-    if (action === 'add' &amp;&amp; body.data) {
-      const row = headers.map(h =&gt; body.data[h] !== undefined ? body.data[h] : '');
-      sheet.appendRow(row);
-      return jsonResponse({ ok: true, message: 'Data berhasil ditambahkan ke ' + sheetName });
-    }
-
-    if (action === 'update' &amp;&amp; body.data &amp;&amp; body.data.id !== undefined) {
-      const values = sheet.getDataRange().getValues();
-      const idCol = headers.indexOf('id');
-      for (let i = 1; i &lt; values.length; i++) {
-        if (String(values[i][idCol]).trim() === String(body.data.id).trim()) {
-          headers.forEach((h, cIdx) =&gt; {
-            if (body.data[h] !== undefined) {
-              sheet.getRange(i + 1, cIdx + 1).setValue(body.data[h]);
-            }
-          });
-          return jsonResponse({ ok: true, message: 'Data diperbarui' });
-        }
-      }
-    }
-
-    if (action === 'delete' &amp;&amp; body.id !== undefined) {
-      const values = sheet.getDataRange().getValues();
-      const idCol = headers.indexOf('id');
-      for (let i = 1; i &lt; values.length; i++) {
-        if (String(values[i][idCol]).trim() === String(body.id).trim()) {
-          sheet.deleteRow(i + 1);
-          return jsonResponse({ ok: true, message: 'Data dihapus' });
-        }
-      }
-    }
-
-    return jsonResponse({ ok: false, error: 'Aksi atau ID tidak ditemukan' });
-  } catch (err) {
-    return jsonResponse({ ok: false, error: err.message });
-  }
-}
-
-function getRows(sheetName) {
-  const sheet = SS.getSheetByName(sheetName);
-  if (!sheet) return [];
-  const values = sheet.getDataRange().getValues();
-  if (values.length &lt; 2) return [];
-  const headers = values[0].map(h =&gt; String(h).trim());
-  return values.slice(1)
-    .filter(r =&gt; r.some(c =&gt; String(c).trim() !== ''))
-    .map(r =&gt; {
-      const obj = {};
-      headers.forEach((key, idx) =&gt; { obj[key] = r[idx]; });
-      return obj;
-    });
-}
-
-function jsonResponse(payload) {
-  return ContentService.createTextOutput(JSON.stringify(payload)).setMimeType(ContentService.MimeType.JSON);
-}</pre>
-
-      <button type="button" onclick="copyAppsScriptCode()" class="w-full py-3 rounded-2xl bg-[#1B5E20] hover:bg-[#2E7D32] text-white text-xs font-bold flex items-center justify-center gap-2 transition">
-        <i data-lucide="copy" class="w-4 h-4"></i>
-        <span>Salin Kode Google Apps Script</span>
-      </button>
-    </div>
-  </div>
-
   <!-- Toast Notifikasi -->
   <div id="toast-notification" class="fixed top-5 left-1/2 -translate-x-1/2 z-50 hidden bg-slate-900 text-white text-xs font-semibold px-4 py-2.5 rounded-full shadow-xl items-center gap-2">
     <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-400 shrink-0"></i>
@@ -1268,9 +1096,6 @@ function jsonResponse(payload) {
        JAVASCRIPT UTAMA SIPANDA MEKAR (TERHUBUNG GOOGLE SHEETS & APPS SCRIPT)
   ===================================================================== -->
   <script>
-    /**
-     * Konfigurasi aplikasi, koordinat KUA Kec. Mekar Baru, dan endpoint Google Apps Script
-     */
     const APP_CONFIG = {
       kuaName: "KUA Kec. Mekar Baru",
       kabupaten: "Kab. Tangerang",
@@ -1284,13 +1109,12 @@ function jsonResponse(payload) {
     };
 
     const STORAGE_KEYS = {
-      MARRIAGE: "sipanda_mekar_arsip_v5",
-      STAFF: "sipanda_mekar_pegawai_v5",
-      WAQAF: "sipanda_mekar_waqaf_v5",
-      SESSION: "sipanda_mekar_sesi_v5"
+      MARRIAGE: "sipanda_mekar_arsip_v6",
+      STAFF: "sipanda_mekar_pegawai_v6",
+      WAQAF: "sipanda_mekar_waqaf_v6",
+      SESSION: "sipanda_mekar_sesi_v6"
     };
 
-    // Data fallback arsip pernikahan sesuai struktur tab 'pernikahan' di Google Sheets
     let MARRIAGE_DATABASE = [
       {
         id: "1",
@@ -1333,7 +1157,6 @@ function jsonResponse(payload) {
       }
     ];
 
-    // Data fallback pegawai sesuai struktur tab 'pegawai' di Google Sheets
     let STAFF_DATABASE = [
       {
         id: "1",
@@ -1385,7 +1208,6 @@ function jsonResponse(payload) {
       }
     ];
 
-    // Data fallback waqaf sesuai struktur tab 'waqaf' di Google Sheets
     let WAQAF_DATABASE = [
       {
         id: "1",
@@ -1431,7 +1253,6 @@ function jsonResponse(payload) {
       }
     ];
 
-    // Jadwal sholat fallback statis wilayah Kab. Tangerang / Mekar Baru
     let prayerSchedule = {
       Subuh: "04:28",
       Dzuhur: "11:50",
@@ -1445,22 +1266,16 @@ function jsonResponse(payload) {
     let currentStaffSession = null;
     let clockIntervalId = null;
 
-    /**
-     * Helper aman untuk memperbarui ikon Lucide
-     */
     function refreshIcons() {
       try {
         if (window.lucide && typeof window.lucide.createIcons === "function") {
           window.lucide.createIcons();
         }
       } catch (e) {
-        // Abaikan jika ikon gagal dirender
+        // Aman
       }
     }
 
-    /**
-     * Helper aman untuk menampilkan notifikasi toast
-     */
     function showToast(message) {
       try {
         const toast = document.getElementById("toast-notification");
@@ -1481,9 +1296,6 @@ function jsonResponse(payload) {
       }
     }
 
-    /**
-     * Helper avatar SVG inisial pegawai jika foto kosong atau gagal dimuat
-     */
     function getAvatarFallbackDataUrl(nama) {
       const cleanName = String(nama || "KUA").trim();
       const parts = cleanName.split(/\s+/).filter(Boolean);
@@ -1497,9 +1309,6 @@ function jsonResponse(payload) {
       return "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg);
     }
 
-    /**
-     * Navigasi antar halaman SPA
-     */
     function navigateTo(pageId) {
       try {
         const sections = document.querySelectorAll(".page-section");
@@ -1762,7 +1571,7 @@ function jsonResponse(payload) {
         localStorage.setItem(STORAGE_KEYS.STAFF, JSON.stringify(STAFF_DATABASE));
         localStorage.setItem(STORAGE_KEYS.WAQAF, JSON.stringify(WAQAF_DATABASE));
       } catch (e) {
-        // Aman jika storage penuh
+        // Aman
       }
     }
 
@@ -1786,14 +1595,9 @@ function jsonResponse(payload) {
     async function syncExternalDatabases(showFeedback = false) {
       loadLocalCaches();
 
-      const pillEl = document.getElementById("sheets-connection-pill");
       const staffBadge = document.getElementById("staff-sync-badge");
       const marriageBadge = document.getElementById("marriage-sync-status");
       const waqafBadge = document.getElementById("waqaf-sync-status");
-      const syncIcon = document.getElementById("header-sync-icon");
-
-      if (syncIcon) syncIcon.classList.add("animate-spin");
-      if (pillEl) pillEl.textContent = "Menyinkronkan...";
 
       let syncedFromCloud = false;
 
@@ -1881,20 +1685,16 @@ function jsonResponse(payload) {
         }
       }
 
-      if (syncIcon) syncIcon.classList.remove("animate-spin");
-
       if (syncedFromCloud) {
-        if (pillEl) pillEl.textContent = "Terhubung Sheets";
-        if (staffBadge) staffBadge.textContent = "Sinkron Google Sheets";
-        if (marriageBadge) marriageBadge.textContent = "Sinkron Google Sheets";
-        if (waqafBadge) waqafBadge.textContent = "Sinkron Google Sheets";
-        if (showFeedback) showToast("Data nikah, pegawai & waqaf tersinkron dari Sheets.");
-      } else {
-        if (pillEl) pillEl.textContent = "Mode Cache Lokal";
         if (staffBadge) staffBadge.textContent = "Data KUA Mekar Baru";
-        if (marriageBadge) marriageBadge.textContent = "Arsip Lokal";
-        if (waqafBadge) waqafBadge.textContent = "Arsip Waqaf Lokal";
-        if (showFeedback) showToast("Memuat data tersimpan lokal.");
+        if (marriageBadge) marriageBadge.textContent = "Arsip Digital Nikah";
+        if (waqafBadge) waqafBadge.textContent = "Arsip Waqaf KUA";
+        if (showFeedback) showToast("Data nikah, pegawai & waqaf berhasil dimuat ulang.");
+      } else {
+        if (staffBadge) staffBadge.textContent = "Data KUA Mekar Baru";
+        if (marriageBadge) marriageBadge.textContent = "Arsip Nikah";
+        if (waqafBadge) waqafBadge.textContent = "Arsip Waqaf";
+        if (showFeedback) showToast("Memuat data tersimpan.");
       }
 
       populatePenghuluSuggestions();
@@ -2476,7 +2276,7 @@ function jsonResponse(payload) {
         const lines = [
           "Assalamu'alaikum Warahmatullahi Wabarakatuh Admin KUA Kec. Mekar Baru.",
           "",
-          "Pertanyaan melalui *SIPANDA MEKAR*:",
+          "Pertanyaan melalui *SiPanda Mekar*:",
           `*Kategori:* ${category}`
         ];
 
@@ -2553,7 +2353,7 @@ function jsonResponse(payload) {
             username: "admin",
             nama: "Operator Admin KUA",
             nip: "-",
-            jabatan: "Administrator SIPANDA MEKAR",
+            jabatan: "Administrator SiPanda Mekar",
             role: "Admin"
           };
         }
@@ -2665,9 +2465,53 @@ function jsonResponse(payload) {
     }
 
     function populatePenghuluSuggestions() {
-      const dl = document.getElementById("penghulu-suggestions");
-      if (!dl) return;
-      dl.innerHTML = STAFF_DATABASE.map(s => `<option value="${s.nama}"></option>`).join("");
+      const selectEl = document.getElementById("input-penghulu-select");
+      const textEl = document.getElementById("input-penghulu");
+      if (!selectEl || !textEl) return;
+
+      const fromStaff = STAFF_DATABASE
+        .filter(s => /penghulu|kepala kua/i.test(String(s.jabatan || "")))
+        .map(s => String(s.nama || "").trim())
+        .filter(Boolean);
+
+      const fromMarriage = MARRIAGE_DATABASE
+        .map(m => String(m.penghulu || "").trim())
+        .filter(Boolean);
+
+      const uniqueNames = Array.from(new Set([...fromStaff, ...fromMarriage]));
+
+      selectEl.innerHTML = [
+        `<option value="">-- Pilih Nama Penghulu --</option>`,
+        ...uniqueNames.map(name => `<option value="${name.replace(/"/g, "&quot;")}">${name}</option>`),
+        `<option value="__MANUAL__">+ Ketik Nama Penghulu Lain...</option>`
+      ].join("");
+
+      const currentVal = textEl.value.trim();
+      if (currentVal && uniqueNames.includes(currentVal)) {
+        selectEl.value = currentVal;
+        textEl.classList.add("hidden");
+      } else if (currentVal) {
+        selectEl.value = "__MANUAL__";
+        textEl.classList.remove("hidden");
+      } else {
+        selectEl.value = "";
+        textEl.classList.add("hidden");
+      }
+    }
+
+    function onPenghuluSelectChange() {
+      const selectEl = document.getElementById("input-penghulu-select");
+      const textEl = document.getElementById("input-penghulu");
+      if (!selectEl || !textEl) return;
+
+      if (selectEl.value === "__MANUAL__") {
+        textEl.value = "";
+        textEl.classList.remove("hidden");
+        textEl.focus();
+      } else {
+        textEl.value = selectEl.value;
+        textEl.classList.add("hidden");
+      }
     }
 
     function handlePdfFileUpload(event) {
@@ -2772,6 +2616,7 @@ function jsonResponse(payload) {
         }
 
         saveLocalCaches();
+        populatePenghuluSuggestions();
         filterMarriageData();
         renderAdminMarriageList();
         resetAdminMarriageForm();
@@ -2812,6 +2657,7 @@ function jsonResponse(payload) {
         document.getElementById("input-istri").value = rec.istri || "";
         document.getElementById("input-lokasi-akad").value = rec.lokasiAkad || "KUA Kec. Mekar Baru";
         document.getElementById("input-penghulu").value = rec.penghulu || "";
+        populatePenghuluSuggestions();
         document.getElementById("input-status").value = rec.status || "Arsip Terverifikasi";
         document.getElementById("input-pdf-url").value = rec.pdfUrl && !String(rec.pdfUrl).startsWith("data:") ? rec.pdfUrl : "";
         uploadedPdfDataUrl = "";
@@ -2836,6 +2682,9 @@ function jsonResponse(payload) {
         if (idEl) idEl.value = "";
         const lokasiEl = document.getElementById("input-lokasi-akad");
         if (lokasiEl) lokasiEl.value = "KUA Kec. Mekar Baru";
+        const penghuluEl = document.getElementById("input-penghulu");
+        if (penghuluEl) penghuluEl.value = "";
+        populatePenghuluSuggestions();
         uploadedPdfDataUrl = "";
 
         const statusEl = document.getElementById("uploaded-pdf-status");
@@ -3148,91 +2997,6 @@ function jsonResponse(payload) {
       `).join("");
 
       refreshIcons();
-    }
-
-    /**
-     * =====================================================================
-     * 9. MODAL KODE HTML & GOOGLE APPS SCRIPT
-     * =====================================================================
-     */
-    function openSourceModal() {
-      const m = document.getElementById("source-code-modal");
-      m?.classList.remove("hidden");
-      m?.classList.add("flex");
-      refreshIcons();
-    }
-
-    function closeSourceModal() {
-      const m = document.getElementById("source-code-modal");
-      m?.classList.add("hidden");
-      m?.classList.remove("flex");
-    }
-
-    function openAppsScriptModal() {
-      const m = document.getElementById("apps-script-modal");
-      m?.classList.remove("hidden");
-      m?.classList.add("flex");
-      refreshIcons();
-    }
-
-    function closeAppsScriptModal() {
-      const m = document.getElementById("apps-script-modal");
-      m?.classList.add("hidden");
-      m?.classList.remove("flex");
-    }
-
-    function copyTextFallback(text, onSuccess) {
-      try {
-        const ta = document.createElement("textarea");
-        ta.value = text;
-        ta.setAttribute("readonly", "");
-        ta.style.position = "fixed";
-        ta.style.left = "-9999px";
-        document.body.appendChild(ta);
-        ta.select();
-        document.execCommand("copy");
-        document.body.removeChild(ta);
-        if (typeof onSuccess === "function") onSuccess();
-      } catch (e) {
-        showToast("Gagal menyalin teks.");
-      }
-    }
-
-    function copyFullHtmlCode() {
-      const htmlContent = "<!DOCTYPE html>\n" + document.documentElement.outerHTML;
-      copyTextFallback(htmlContent, () => {
-        const label = document.getElementById("copy-code-text");
-        if (label) label.textContent = "Tersalin!";
-        showToast("Kode index.html disalin ke clipboard.");
-        setTimeout(() => {
-          if (label) label.textContent = "Salin Kode HTML";
-        }, 2000);
-      });
-    }
-
-    function downloadFullHtmlFile() {
-      try {
-        const htmlContent = "<!DOCTYPE html>\n" + document.documentElement.outerHTML;
-        const blob = new Blob([htmlContent], { type: "text/html;charset=utf-8" });
-        const url = URL.createObjectURL(blob);
-        const a = document.createElement("a");
-        a.href = url;
-        a.download = "index.html";
-        document.body.appendChild(a);
-        a.click();
-        document.body.removeChild(a);
-        URL.revokeObjectURL(url);
-        showToast("File index.html berhasil diunduh.");
-      } catch (e) {
-        showToast("Gagal mengunduh file index.html.");
-      }
-    }
-
-    function copyAppsScriptCode() {
-      const codeText = document.getElementById("apps-script-code")?.textContent || "";
-      copyTextFallback(codeText, () => {
-        showToast("Kode Google Apps Script disalin.");
-      });
     }
 
     /**
