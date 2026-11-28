@@ -159,14 +159,14 @@
         <div>
           <p class="text-xs text-green-100/90 font-medium">Assalamu'alaikum Warahmatullahi Wabarakatuh</p>
           <h2 class="text-base sm:text-lg font-bold text-white mt-0.5 leading-snug">
-            Sistem Pencatatan dan Arsip Nikah Digital Mekar Baru
+            Sistem Pencatatan dan Arsip Nikah &amp; Waqaf Digital Mekar Baru
           </h2>
         </div>
       </div>
     </header>
 
     <!-- ===================================================================
-         AREA KONTEN UTAMA (6 HALAMAN DALAM 1 FILE)
+         AREA KONTEN UTAMA (7 HALAMAN DALAM 1 FILE)
     =================================================================== -->
     <main class="px-4 sm:px-6 -mt-16 relative z-20 flex-1 space-y-5">
 
@@ -222,7 +222,7 @@
           </div>
         </div>
 
-        <!-- Menu Utama Layanan -->
+        <!-- Menu Utama Layanan (Urutan: 1. Data Pernikahan, 2. Kalkulator Zakat, 3. Daftar Pegawai, 4. Waqaf, 5. Tanya KUA, 6. Login Pegawai) -->
         <div class="bg-white rounded-3xl p-4 sm:p-5 shadow-lg shadow-green-950/5 border border-slate-100 space-y-4">
           <div class="flex items-center justify-between gap-2">
             <div>
@@ -234,7 +234,6 @@
             </span>
           </div>
 
-          <!-- Baris 1: 3 Menu Utama -->
           <div class="grid grid-cols-3 gap-2.5 sm:gap-3">
             <!-- 1. Data Pernikahan -->
             <button type="button" onclick="navigateTo('pernikahan')" class="group flex flex-col items-center text-center p-3 sm:p-3.5 rounded-2xl bg-[#f7faf8] hover:bg-[#f1f9f4] border border-slate-200/80 hover:border-[#2E7D32]/40 transition active:scale-95">
@@ -242,7 +241,7 @@
                 <i data-lucide="book-heart" class="w-6 h-6"></i>
               </div>
               <span class="text-xs font-bold text-slate-900 mt-2.5 leading-tight">Data Pernikahan</span>
-              <span class="text-[10px] text-slate-500 mt-0.5">Cek & Unduh Arsip</span>
+              <span class="text-[10px] text-slate-500 mt-0.5">Cek &amp; Unduh Arsip</span>
             </button>
 
             <!-- 2. Kalkulator Zakat -->
@@ -262,20 +261,26 @@
               <span class="text-xs font-bold text-slate-900 mt-2.5 leading-tight">Daftar Pegawai</span>
               <span class="text-[10px] text-slate-500 mt-0.5">Struktur KUA</span>
             </button>
-          </div>
 
-          <!-- Baris 2: Tanya KUA (kiri) & Login Pegawai (sebelah kanan Tanya KUA) -->
-          <div class="grid grid-cols-2 gap-2.5 sm:gap-3">
-            <!-- 4. Tanya KUA -->
+            <!-- 4. Waqaf (Urutan ke-4) -->
+            <button type="button" onclick="navigateTo('waqaf')" class="group flex flex-col items-center text-center p-3 sm:p-3.5 rounded-2xl bg-[#f7faf8] hover:bg-[#f1f9f4] border border-slate-200/80 hover:border-[#2E7D32]/40 transition active:scale-95">
+              <div class="w-12 h-12 rounded-2xl bg-teal-100 text-teal-800 flex items-center justify-center group-hover:scale-105 transition-transform">
+                <i data-lucide="landmark" class="w-6 h-6"></i>
+              </div>
+              <span class="text-xs font-bold text-slate-900 mt-2.5 leading-tight">Waqaf</span>
+              <span class="text-[10px] text-slate-500 mt-0.5">AIW &amp; Tanah Waqaf</span>
+            </button>
+
+            <!-- 5. Tanya KUA -->
             <button type="button" onclick="navigateTo('tanya')" class="group flex flex-col items-center text-center p-3 sm:p-3.5 rounded-2xl bg-[#f7faf8] hover:bg-[#f1f9f4] border border-slate-200/80 hover:border-[#2E7D32]/40 transition active:scale-95">
               <div class="w-12 h-12 rounded-2xl bg-[#d8eedf] text-[#2E7D32] flex items-center justify-center group-hover:scale-105 transition-transform">
                 <i data-lucide="message-circle-question" class="w-6 h-6"></i>
               </div>
               <span class="text-xs font-bold text-slate-900 mt-2.5 leading-tight">Tanya KUA</span>
-              <span class="text-[10px] text-slate-500 mt-0.5">Konsultasi & Tanya Jawab</span>
+              <span class="text-[10px] text-slate-500 mt-0.5">Konsultasi WA</span>
             </button>
 
-            <!-- 5. Login Pegawai (sebelah kanan Tanya KUA) -->
+            <!-- 6. Login Pegawai -->
             <button type="button" onclick="navigateTo('admin')" class="group flex flex-col items-center text-center p-3 sm:p-3.5 rounded-2xl bg-[#f7faf8] hover:bg-[#f1f9f4] border border-slate-200/80 hover:border-[#1B5E20]/50 transition active:scale-95 relative">
               <span id="home-admin-badge" class="hidden absolute top-2.5 right-2.5 text-[9px] font-extrabold px-1.5 py-0.5 rounded-full bg-[#1B5E20] text-white">
                 AKTIF
@@ -284,7 +289,7 @@
                 <i data-lucide="shield-check" class="w-6 h-6"></i>
               </div>
               <span id="home-admin-label" class="text-xs font-bold text-slate-900 mt-2.5 leading-tight">Login Pegawai</span>
-              <span class="text-[10px] text-slate-500 mt-0.5">Kelola Arsip Nikah</span>
+              <span class="text-[10px] text-slate-500 mt-0.5">Kelola Arsip</span>
             </button>
           </div>
         </div>
@@ -293,8 +298,8 @@
         <div class="bg-white rounded-3xl p-4 sm:p-5 shadow-sm border border-slate-100 space-y-3">
           <div class="flex items-center justify-between">
             <h3 class="text-sm font-extrabold text-slate-900">Profil Pelayanan KUA Mekar Baru</h3>
-            <button type="button" onclick="navigateTo('pernikahan')" class="text-xs font-bold text-[#1B5E20] hover:underline flex items-center gap-1">
-              <span>Cek Arsip</span>
+            <button type="button" onclick="navigateTo('waqaf')" class="text-xs font-bold text-[#1B5E20] hover:underline flex items-center gap-1">
+              <span>Arsip Waqaf</span>
               <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
             </button>
           </div>
@@ -330,7 +335,7 @@
             <span class="text-[10px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-white/15 text-green-100">
               Arsip Digital KUA Kec. Mekar Baru
             </span>
-            <h2 class="text-lg sm:text-xl font-extrabold mt-2">Cek Status & Arsip Pernikahan</h2>
+            <h2 class="text-lg sm:text-xl font-extrabold mt-2">Cek Status &amp; Arsip Pernikahan</h2>
             <p class="text-xs text-green-100/95 mt-1">
               Cari berdasarkan nama suami, nama istri, atau nomor akta nikah untuk melihat status pendaftaran dan mengunduh dokumen PDF.
             </p>
@@ -460,7 +465,7 @@
 
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <div>
-                <label for="mal-trade" class="block text-xs font-bold text-slate-700 mb-1">Modal & Barang Dagangan / Piutang Lancar (Rp)</label>
+                <label for="mal-trade" class="block text-xs font-bold text-slate-700 mb-1">Modal &amp; Barang Dagangan / Piutang Lancar (Rp)</label>
                 <input type="number" id="mal-trade" min="0" placeholder="0" oninput="calculateZakatMal()" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-xs font-semibold focus:border-[#1B5E20] focus:outline-none" />
               </div>
               <div>
@@ -487,7 +492,7 @@
               </div>
               <div class="pt-2 border-t border-white/10 flex items-center justify-between gap-2">
                 <div>
-                  <p class="text-[11px] text-slate-400">Status & Kewajiban (2,5%):</p>
+                  <p class="text-[11px] text-slate-400">Status &amp; Kewajiban (2,5%):</p>
                   <p id="mal-status-text" class="text-xs font-bold text-amber-300 mt-0.5">Belum Mencapai Nisab</p>
                 </div>
                 <p id="mal-zakat-amount" class="text-lg sm:text-xl font-extrabold text-emerald-400 tabular-nums">Rp 0</p>
@@ -602,7 +607,68 @@
       </section>
 
       <!-- -----------------------------------------------------------------
-           5. HALAMAN TANYA KUA (FORM KE WHATSAPP 6285111311421)
+           5. HALAMAN WAQAF (DATA AIW & TANAH WAQAF DARI GOOGLE SHEETS)
+      ------------------------------------------------------------------ -->
+      <section id="page-waqaf" class="page-section space-y-4">
+        <div class="flex items-center justify-between">
+          <button type="button" onclick="navigateTo('beranda')" class="inline-flex items-center gap-1.5 text-xs font-bold text-white bg-white/15 hover:bg-white/25 backdrop-blur-sm px-3 py-1.5 rounded-xl border border-white/20 transition">
+            <i data-lucide="arrow-left" class="w-3.5 h-3.5"></i>
+            <span>Beranda</span>
+          </button>
+          <span id="waqaf-sync-status" class="text-[11px] font-semibold text-green-100 bg-black/25 px-2.5 py-1 rounded-lg">
+            Arsip Waqaf KUA
+          </span>
+        </div>
+
+        <div class="bg-white rounded-3xl p-4 sm:p-5 shadow-lg shadow-green-950/5 border border-slate-100 space-y-4">
+          <div class="bg-gradient-to-r from-[#1B5E20] to-[#2c6a46] rounded-2xl p-4 sm:p-5 text-white kua-pattern">
+            <span class="text-[10px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-white/15 text-green-100">
+              Pencatatan AIW &amp; Harta Benda Waqaf
+            </span>
+            <h2 class="text-lg sm:text-xl font-extrabold mt-2">Data &amp; Arsip Waqaf Kec. Mekar Baru</h2>
+            <p class="text-xs text-green-100/95 mt-1">
+              Cari berdasarkan nomor AIW, nama wakif, nama nadzir, atau lokasi waqaf.
+            </p>
+          </div>
+
+          <!-- Pencarian & Filter Status Waqaf -->
+          <div class="grid grid-cols-1 sm:grid-cols-12 gap-2.5">
+            <div class="sm:col-span-8 relative">
+              <label for="waqaf-search-input" class="sr-only">Cari No. AIW, Wakif, Nadzir, atau Lokasi</label>
+              <input
+                type="text"
+                id="waqaf-search-input"
+                oninput="filterWaqafData()"
+                placeholder="Ketik no. AIW, nama wakif, nadzir, atau lokasi..."
+                class="w-full h-11 pl-3.5 pr-9 rounded-xl border border-slate-200 text-xs sm:text-sm font-medium text-slate-800 placeholder-slate-400 focus:border-[#1B5E20] focus:outline-none"
+              />
+              <button type="button" id="clear-waqaf-search-btn" onclick="resetWaqafSearch()" title="Reset pencarian waqaf" class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 p-1">
+                <i data-lucide="x-circle" class="w-4 h-4"></i>
+              </button>
+            </div>
+            <div class="sm:col-span-4">
+              <select id="waqaf-status-filter" onchange="filterWaqafData()" class="w-full h-11 px-3 rounded-xl border border-slate-200 bg-slate-50 text-xs font-bold text-slate-800 focus:border-[#1B5E20] focus:bg-white focus:outline-none">
+                <option value="ALL">Semua Status</option>
+                <option value="Sertifikat Wakaf Terbit">Sertifikat Wakaf Terbit</option>
+                <option value="Terdaftar AIW">Terdaftar AIW</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="flex items-center justify-between pt-0.5">
+            <span class="text-[11px] text-slate-500">Wilayah Kec. Mekar Baru, Kab. Tangerang</span>
+            <p id="waqaf-count-label" class="text-[11px] font-semibold text-slate-600">Menampilkan 0 data</p>
+          </div>
+        </div>
+
+        <!-- Daftar Hasil Waqaf -->
+        <div id="waqaf-results-container" class="space-y-3">
+          <!-- Dirender oleh JavaScript -->
+        </div>
+      </section>
+
+      <!-- -----------------------------------------------------------------
+           6. HALAMAN TANYA KUA (FORM KE WHATSAPP 6285111311421)
       ------------------------------------------------------------------ -->
       <section id="page-tanya" class="page-section space-y-4">
         <div class="flex items-center justify-between">
@@ -617,7 +683,7 @@
 
         <div class="bg-white rounded-3xl p-4 sm:p-5 shadow-lg shadow-green-950/5 border border-slate-100 space-y-4">
           <div>
-            <h2 class="text-lg font-extrabold text-slate-900">Tanya KUA & Konsultasi</h2>
+            <h2 class="text-lg font-extrabold text-slate-900">Tanya KUA &amp; Konsultasi</h2>
             <p class="text-xs text-slate-500 mt-0.5">Kirim pertanyaan Anda langsung ke WhatsApp resmi KUA Kecamatan Mekar Baru.</p>
           </div>
 
@@ -670,7 +736,7 @@
       </section>
 
       <!-- -----------------------------------------------------------------
-           6. HALAMAN LOGIN PEGAWAI & PANEL KELOLA ARSIP
+           7. HALAMAN LOGIN PEGAWAI & PANEL KELOLA ARSIP (NIKAH & WAQAF)
       ------------------------------------------------------------------ -->
       <section id="page-admin" class="page-section space-y-4">
         <div class="flex items-center justify-between">
@@ -690,13 +756,13 @@
               <i data-lucide="lock-keyhole" class="w-6 h-6"></i>
             </div>
             <h2 class="text-lg font-extrabold text-slate-900">Login Pegawai KUA</h2>
-            <p class="text-xs text-slate-500">Masuk untuk menambah, mengubah, atau menghapus data arsip pernikahan di Google Sheets.</p>
+            <p class="text-xs text-slate-500">Masuk untuk menambah, mengubah, atau menghapus data arsip pernikahan &amp; waqaf di Google Sheets.</p>
           </div>
 
           <form onsubmit="handleStaffLogin(event)" class="space-y-3 max-w-md mx-auto">
             <div>
               <label for="login-username" class="block text-xs font-bold text-slate-700 mb-1">Username atau NIP Pegawai</label>
-              <input type="text" id="login-username" required placeholder="Contoh: abdul.rahman atau NIP pegawai" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-xs sm:text-sm font-semibold focus:border-[#1B5E20] focus:outline-none" />
+              <input type="text" id="login-username" required placeholder="Contoh: jokowi atau NIP pegawai" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-xs sm:text-sm font-semibold focus:border-[#1B5E20] focus:outline-none" />
             </div>
 
             <div>
@@ -706,7 +772,7 @@
 
             <div class="p-3 rounded-xl bg-slate-50 border border-slate-200/80 text-[11px] text-slate-600 space-y-1">
               <p>Gunakan <strong class="text-slate-900">username</strong> atau <strong class="text-slate-900">NIP</strong> beserta <strong class="text-slate-900">PIN</strong> yang terdaftar pada tab <code class="font-bold text-[#1B5E20]">pegawai</code> di Google Sheets.</p>
-              <p class="text-slate-500">Contoh: <code class="font-semibold text-slate-800">abdul.rahman</code> / PIN: <code class="font-semibold text-slate-800">123456</code></p>
+              <p class="text-slate-500">Contoh: <code class="font-semibold text-slate-800">jokowi</code> / PIN: <code class="font-semibold text-slate-800">123456</code></p>
             </div>
 
             <button type="submit" class="w-full py-3 rounded-2xl bg-[#1B5E20] hover:bg-[#2E7D32] text-white text-xs sm:text-sm font-bold shadow-md flex items-center justify-center gap-2 transition">
@@ -729,7 +795,7 @@
                 </span>
               </div>
               <h2 id="logged-staff-name" class="text-base font-extrabold text-slate-900 mt-1">Operator Admin KUA</h2>
-              <p id="logged-staff-role" class="text-xs text-slate-500">Pengelola Arsip Pernikahan</p>
+              <p id="logged-staff-role" class="text-xs text-slate-500">Pengelola Arsip Pernikahan &amp; Waqaf</p>
             </div>
 
             <div class="flex items-center gap-2 flex-wrap">
@@ -748,113 +814,226 @@
             </div>
           </div>
 
-          <!-- Form Tambah / Edit Data Pernikahan -->
-          <div class="bg-white rounded-3xl p-4 sm:p-5 shadow-lg shadow-green-950/5 border border-slate-100 space-y-4">
-            <div class="flex items-center justify-between border-b border-slate-100 pb-3">
-              <h3 id="admin-form-title" class="text-sm sm:text-base font-extrabold text-slate-900">Tambah Data Pernikahan</h3>
-              <button type="button" id="cancel-edit-btn" onclick="resetAdminMarriageForm()" class="hidden text-xs font-bold text-rose-600 hover:underline">
-                Batal Edit
-              </button>
-            </div>
-
-            <form id="admin-marriage-form" onsubmit="saveMarriageRecord(event)" class="space-y-3">
-              <input type="hidden" id="edit-record-id" value="" />
-
-              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                <div>
-                  <label for="input-no-akta" class="block text-xs font-bold text-slate-700 mb-1">Nomor Akta Nikah *</label>
-                  <input type="text" id="input-no-akta" required placeholder="Contoh: 0155/020/XI/2026" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-xs font-semibold focus:border-[#1B5E20] focus:outline-none" />
-                </div>
-                <div>
-                  <label for="input-tgl-akad" class="block text-xs font-bold text-slate-700 mb-1">Tanggal Akad *</label>
-                  <input type="date" id="input-tgl-akad" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-xs font-semibold focus:border-[#1B5E20] focus:outline-none" />
-                </div>
-              </div>
-
-              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                <div>
-                  <label for="input-suami" class="block text-xs font-bold text-slate-700 mb-1">Nama Suami *</label>
-                  <input type="text" id="input-suami" required placeholder="Nama lengkap suami" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-xs font-semibold focus:border-[#1B5E20] focus:outline-none" />
-                </div>
-                <div>
-                  <label for="input-istri" class="block text-xs font-bold text-slate-700 mb-1">Nama Istri *</label>
-                  <input type="text" id="input-istri" required placeholder="Nama lengkap istri" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-xs font-semibold focus:border-[#1B5E20] focus:outline-none" />
-                </div>
-              </div>
-
-              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                <div>
-                  <label for="input-lokasi-akad" class="block text-xs font-bold text-slate-700 mb-1">Lokasi Akad (Kec. Mekar Baru) *</label>
-                  <input type="text" id="input-lokasi-akad" list="lokasi-akad-suggestions" required value="KUA Kec. Mekar Baru" placeholder="Lokasi pelaksanaan akad" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-xs font-semibold focus:border-[#1B5E20] focus:outline-none" />
-                  <datalist id="lokasi-akad-suggestions">
-                    <option value="KUA Kec. Mekar Baru"></option>
-                    <option value="Desa Mekar Baru, Kec. Mekar Baru"></option>
-                    <option value="Desa Waliwis, Kec. Mekar Baru"></option>
-                    <option value="Desa Gandaria, Kec. Mekar Baru"></option>
-                    <option value="Desa Cijeruk, Kec. Mekar Baru"></option>
-                    <option value="Desa Klutuk, Kec. Mekar Baru"></option>
-                    <option value="Desa Kosambi Dalam, Kec. Mekar Baru"></option>
-                    <option value="Desa Jenggot, Kec. Mekar Baru"></option>
-                    <option value="Desa Kedaung, Kec. Mekar Baru"></option>
-                  </datalist>
-                </div>
-                <div>
-                  <label for="input-penghulu" class="block text-xs font-bold text-slate-700 mb-1">Penghulu *</label>
-                  <input type="text" id="input-penghulu" list="penghulu-suggestions" required placeholder="Nama penghulu" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-xs font-semibold focus:border-[#1B5E20] focus:outline-none" />
-                  <datalist id="penghulu-suggestions"></datalist>
-                </div>
-              </div>
-
-              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                <div>
-                  <label for="input-status" class="block text-xs font-bold text-slate-700 mb-1">Status *</label>
-                  <select id="input-status" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-slate-50 text-xs font-semibold focus:border-[#1B5E20] focus:bg-white focus:outline-none">
-                    <option value="Arsip Terverifikasi">Arsip Terverifikasi</option>
-                    <option value="Terdaftar">Terdaftar</option>
-                  </select>
-                </div>
-                <div>
-                  <label for="input-pdf-url" class="block text-xs font-bold text-slate-700 mb-1">Link PDF Google Drive (Opsional)</label>
-                  <input type="url" id="input-pdf-url" placeholder="https://drive.google.com/..." class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-xs font-semibold focus:border-[#1B5E20] focus:outline-none" />
-                </div>
-              </div>
-
-              <div class="p-3 rounded-xl bg-slate-50 border border-dashed border-slate-300">
-                <label for="input-pdf-file" class="block text-xs font-bold text-slate-700 mb-1">Atau Upload File PDF Lokal (Maks. 1,5 MB)</label>
-                <input type="file" id="input-pdf-file" accept="application/pdf" onchange="handlePdfFileUpload(event)" class="block w-full text-xs text-slate-600 file:mr-3 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-bold file:bg-[#d8eedf] file:text-[#1B5E20] hover:file:bg-green-200 cursor-pointer" />
-                <p id="uploaded-pdf-status" class="text-[11px] text-slate-500 mt-1">
-                  Jika kosong, sistem otomatis membuat PDF salinan arsip saat tombol Unduh PDF diklik.
-                </p>
-              </div>
-
-              <button type="submit" id="submit-admin-marriage-btn" class="w-full py-3 rounded-2xl bg-[#1B5E20] hover:bg-[#2E7D32] text-white text-xs sm:text-sm font-bold shadow-md flex items-center justify-center gap-2 transition">
-                <i data-lucide="save" class="w-4 h-4"></i>
-                <span>Simpan Data ke Google Sheets</span>
-              </button>
-            </form>
+          <!-- Switcher Kelola Pernikahan vs Kelola Waqaf -->
+          <div class="grid grid-cols-2 gap-2 p-1.5 bg-white rounded-2xl border border-slate-200/80 shadow-sm">
+            <button type="button" id="admin-tab-pernikahan" onclick="switchAdminDataTab('pernikahan')" class="py-2.5 px-3 rounded-xl text-xs font-bold bg-[#1B5E20] text-white transition">
+              Kelola Pernikahan
+            </button>
+            <button type="button" id="admin-tab-waqaf" onclick="switchAdminDataTab('waqaf')" class="py-2.5 px-3 rounded-xl text-xs font-bold text-slate-600 hover:bg-slate-100 transition">
+              Kelola Waqaf
+            </button>
           </div>
 
-          <!-- Tabel / Daftar Kelola Arsip -->
-          <div class="bg-white rounded-3xl p-4 sm:p-5 shadow-lg shadow-green-950/5 border border-slate-100 space-y-3">
-            <div class="flex flex-wrap items-center justify-between gap-2">
-              <h3 class="text-sm sm:text-base font-extrabold text-slate-900">Daftar Arsip Pernikahan Tersimpan</h3>
-              <input type="text" id="admin-filter-input" oninput="renderAdminMarriageList()" placeholder="Filter arsip..." class="px-3 py-1.5 rounded-xl border border-slate-200 text-xs focus:border-[#1B5E20] focus:outline-none" />
+          <!-- SUB-PANEL A: KELOLA PERNIKAHAN -->
+          <div id="admin-panel-pernikahan" class="space-y-4">
+            <div class="bg-white rounded-3xl p-4 sm:p-5 shadow-lg shadow-green-950/5 border border-slate-100 space-y-4">
+              <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+                <h3 id="admin-form-title" class="text-sm sm:text-base font-extrabold text-slate-900">Tambah Data Pernikahan</h3>
+                <button type="button" id="cancel-edit-btn" onclick="resetAdminMarriageForm()" class="hidden text-xs font-bold text-rose-600 hover:underline">
+                  Batal Edit
+                </button>
+              </div>
+
+              <form id="admin-marriage-form" onsubmit="saveMarriageRecord(event)" class="space-y-3">
+                <input type="hidden" id="edit-record-id" value="" />
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                  <div>
+                    <label for="input-no-akta" class="block text-xs font-bold text-slate-700 mb-1">Nomor Akta Nikah *</label>
+                    <input type="text" id="input-no-akta" required placeholder="Contoh: 0155/020/XI/2026" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-xs font-semibold focus:border-[#1B5E20] focus:outline-none" />
+                  </div>
+                  <div>
+                    <label for="input-tgl-akad" class="block text-xs font-bold text-slate-700 mb-1">Tanggal Akad *</label>
+                    <input type="date" id="input-tgl-akad" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-xs font-semibold focus:border-[#1B5E20] focus:outline-none" />
+                  </div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                  <div>
+                    <label for="input-suami" class="block text-xs font-bold text-slate-700 mb-1">Nama Suami *</label>
+                    <input type="text" id="input-suami" required placeholder="Nama lengkap suami" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-xs font-semibold focus:border-[#1B5E20] focus:outline-none" />
+                  </div>
+                  <div>
+                    <label for="input-istri" class="block text-xs font-bold text-slate-700 mb-1">Nama Istri *</label>
+                    <input type="text" id="input-istri" required placeholder="Nama lengkap istri" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-xs font-semibold focus:border-[#1B5E20] focus:outline-none" />
+                  </div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                  <div>
+                    <label for="input-lokasi-akad" class="block text-xs font-bold text-slate-700 mb-1">Lokasi Akad (Kec. Mekar Baru) *</label>
+                    <input type="text" id="input-lokasi-akad" list="lokasi-akad-suggestions" required value="KUA Kec. Mekar Baru" placeholder="Lokasi pelaksanaan akad" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-xs font-semibold focus:border-[#1B5E20] focus:outline-none" />
+                    <datalist id="lokasi-akad-suggestions">
+                      <option value="KUA Kec. Mekar Baru"></option>
+                      <option value="Desa Mekar Baru, Kec. Mekar Baru"></option>
+                      <option value="Desa Waliwis, Kec. Mekar Baru"></option>
+                      <option value="Desa Gandaria, Kec. Mekar Baru"></option>
+                      <option value="Desa Cijeruk, Kec. Mekar Baru"></option>
+                      <option value="Desa Klutuk, Kec. Mekar Baru"></option>
+                      <option value="Desa Kosambi Dalam, Kec. Mekar Baru"></option>
+                      <option value="Desa Jenggot, Kec. Mekar Baru"></option>
+                      <option value="Desa Kedaung, Kec. Mekar Baru"></option>
+                    </datalist>
+                  </div>
+                  <div>
+                    <label for="input-penghulu" class="block text-xs font-bold text-slate-700 mb-1">Penghulu *</label>
+                    <input type="text" id="input-penghulu" list="penghulu-suggestions" required placeholder="Nama penghulu" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-xs font-semibold focus:border-[#1B5E20] focus:outline-none" />
+                    <datalist id="penghulu-suggestions"></datalist>
+                  </div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                  <div>
+                    <label for="input-status" class="block text-xs font-bold text-slate-700 mb-1">Status *</label>
+                    <select id="input-status" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-slate-50 text-xs font-semibold focus:border-[#1B5E20] focus:bg-white focus:outline-none">
+                      <option value="Arsip Terverifikasi">Arsip Terverifikasi</option>
+                      <option value="Terdaftar">Terdaftar</option>
+                    </select>
+                  </div>
+                  <div>
+                    <label for="input-pdf-url" class="block text-xs font-bold text-slate-700 mb-1">Link PDF Google Drive (Opsional)</label>
+                    <input type="url" id="input-pdf-url" placeholder="https://drive.google.com/..." class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-xs font-semibold focus:border-[#1B5E20] focus:outline-none" />
+                  </div>
+                </div>
+
+                <div class="p-3 rounded-xl bg-slate-50 border border-dashed border-slate-300">
+                  <label for="input-pdf-file" class="block text-xs font-bold text-slate-700 mb-1">Atau Upload File PDF Lokal (Maks. 1,5 MB)</label>
+                  <input type="file" id="input-pdf-file" accept="application/pdf" onchange="handlePdfFileUpload(event)" class="block w-full text-xs text-slate-600 file:mr-3 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-bold file:bg-[#d8eedf] file:text-[#1B5E20] hover:file:bg-green-200 cursor-pointer" />
+                  <p id="uploaded-pdf-status" class="text-[11px] text-slate-500 mt-1">
+                    Jika kosong, sistem otomatis membuat PDF salinan arsip saat tombol Unduh PDF diklik.
+                  </p>
+                </div>
+
+                <button type="submit" id="submit-admin-marriage-btn" class="w-full py-3 rounded-2xl bg-[#1B5E20] hover:bg-[#2E7D32] text-white text-xs sm:text-sm font-bold shadow-md flex items-center justify-center gap-2 transition">
+                  <i data-lucide="save" class="w-4 h-4"></i>
+                  <span>Simpan Data ke Google Sheets</span>
+                </button>
+              </form>
             </div>
 
-            <div class="overflow-x-auto">
-              <table class="w-full text-left border-collapse text-xs">
-                <thead>
-                  <tr class="border-b border-slate-200 text-[11px] uppercase text-slate-500 bg-slate-50">
-                    <th class="py-2.5 px-3 font-bold">No. Akta & Tanggal</th>
-                    <th class="py-2.5 px-3 font-bold">Suami & Istri</th>
-                    <th class="py-2.5 px-3 font-bold">Lokasi & Status</th>
-                    <th class="py-2.5 px-3 font-bold text-right">Aksi</th>
-                  </tr>
-                </thead>
-                <tbody id="admin-marriage-tbody" class="divide-y divide-slate-100">
-                  <!-- Diisi oleh JavaScript -->
-                </tbody>
-              </table>
+            <div class="bg-white rounded-3xl p-4 sm:p-5 shadow-lg shadow-green-950/5 border border-slate-100 space-y-3">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <h3 class="text-sm sm:text-base font-extrabold text-slate-900">Daftar Arsip Pernikahan Tersimpan</h3>
+                <input type="text" id="admin-filter-input" oninput="renderAdminMarriageList()" placeholder="Filter arsip..." class="px-3 py-1.5 rounded-xl border border-slate-200 text-xs focus:border-[#1B5E20] focus:outline-none" />
+              </div>
+
+              <div class="overflow-x-auto">
+                <table class="w-full text-left border-collapse text-xs">
+                  <thead>
+                    <tr class="border-b border-slate-200 text-[11px] uppercase text-slate-500 bg-slate-50">
+                      <th class="py-2.5 px-3 font-bold">No. Akta &amp; Tanggal</th>
+                      <th class="py-2.5 px-3 font-bold">Suami &amp; Istri</th>
+                      <th class="py-2.5 px-3 font-bold">Lokasi &amp; Status</th>
+                      <th class="py-2.5 px-3 font-bold text-right">Aksi</th>
+                    </tr>
+                  </thead>
+                  <tbody id="admin-marriage-tbody" class="divide-y divide-slate-100">
+                    <!-- Diisi oleh JavaScript -->
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+
+          <!-- SUB-PANEL B: KELOLA WAQAF -->
+          <div id="admin-panel-waqaf" class="hidden space-y-4">
+            <div class="bg-white rounded-3xl p-4 sm:p-5 shadow-lg shadow-green-950/5 border border-slate-100 space-y-4">
+              <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+                <h3 id="admin-waqaf-form-title" class="text-sm sm:text-base font-extrabold text-slate-900">Tambah Data Waqaf</h3>
+                <button type="button" id="cancel-waqaf-edit-btn" onclick="resetAdminWaqafForm()" class="hidden text-xs font-bold text-rose-600 hover:underline">
+                  Batal Edit
+                </button>
+              </div>
+
+              <form id="admin-waqaf-form" onsubmit="saveWaqafRecord(event)" class="space-y-3">
+                <input type="hidden" id="edit-waqaf-id" value="" />
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                  <div>
+                    <label for="input-no-aiw" class="block text-xs font-bold text-slate-700 mb-1">Nomor AIW *</label>
+                    <input type="text" id="input-no-aiw" required placeholder="Contoh: AIW-004/MKB/2026" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-xs font-semibold focus:border-[#1B5E20] focus:outline-none" />
+                  </div>
+                  <div>
+                    <label for="input-tgl-ikrar" class="block text-xs font-bold text-slate-700 mb-1">Tanggal Ikrar *</label>
+                    <input type="date" id="input-tgl-ikrar" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-xs font-semibold focus:border-[#1B5E20] focus:outline-none" />
+                  </div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                  <div>
+                    <label for="input-wakif" class="block text-xs font-bold text-slate-700 mb-1">Nama Wakif *</label>
+                    <input type="text" id="input-wakif" required placeholder="Nama wakif" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-xs font-semibold focus:border-[#1B5E20] focus:outline-none" />
+                  </div>
+                  <div>
+                    <label for="input-nadzir" class="block text-xs font-bold text-slate-700 mb-1">Nama Nadzir *</label>
+                    <input type="text" id="input-nadzir" required placeholder="Nama nadzir / yayasan / DKM" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-xs font-semibold focus:border-[#1B5E20] focus:outline-none" />
+                  </div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                  <div>
+                    <label for="input-jenis-harta" class="block text-xs font-bold text-slate-700 mb-1">Jenis Harta *</label>
+                    <input type="text" id="input-jenis-harta" required placeholder="Contoh: Tanah & Bangunan Masjid" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-xs font-semibold focus:border-[#1B5E20] focus:outline-none" />
+                  </div>
+                  <div>
+                    <label for="input-luas-nilai" class="block text-xs font-bold text-slate-700 mb-1">Luas / Nilai *</label>
+                    <input type="text" id="input-luas-nilai" required placeholder="Contoh: 450 m2" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-xs font-semibold focus:border-[#1B5E20] focus:outline-none" />
+                  </div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                  <div>
+                    <label for="input-lokasi-waqaf" class="block text-xs font-bold text-slate-700 mb-1">Lokasi Waqaf *</label>
+                    <input type="text" id="input-lokasi-waqaf" required placeholder="Desa / Kampung, Kec. Mekar Baru" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-xs font-semibold focus:border-[#1B5E20] focus:outline-none" />
+                  </div>
+                  <div>
+                    <label for="input-peruntukan" class="block text-xs font-bold text-slate-700 mb-1">Peruntukan *</label>
+                    <input type="text" id="input-peruntukan" required placeholder="Contoh: Sarana Ibadah (Masjid)" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-xs font-semibold focus:border-[#1B5E20] focus:outline-none" />
+                  </div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                  <div>
+                    <label for="input-waqaf-status" class="block text-xs font-bold text-slate-700 mb-1">Status *</label>
+                    <select id="input-waqaf-status" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-slate-50 text-xs font-semibold focus:border-[#1B5E20] focus:bg-white focus:outline-none">
+                      <option value="Terdaftar AIW">Terdaftar AIW</option>
+                      <option value="Sertifikat Wakaf Terbit">Sertifikat Wakaf Terbit</option>
+                    </select>
+                  </div>
+                  <div>
+                    <label for="input-sertifikat-url" class="block text-xs font-bold text-slate-700 mb-1">Link Sertifikat / Dokumen (Opsional)</label>
+                    <input type="url" id="input-sertifikat-url" placeholder="https://drive.google.com/..." class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-xs font-semibold focus:border-[#1B5E20] focus:outline-none" />
+                  </div>
+                </div>
+
+                <button type="submit" id="submit-admin-waqaf-btn" class="w-full py-3 rounded-2xl bg-[#1B5E20] hover:bg-[#2E7D32] text-white text-xs sm:text-sm font-bold shadow-md flex items-center justify-center gap-2 transition">
+                  <i data-lucide="save" class="w-4 h-4"></i>
+                  <span>Simpan Data Waqaf ke Google Sheets</span>
+                </button>
+              </form>
+            </div>
+
+            <div class="bg-white rounded-3xl p-4 sm:p-5 shadow-lg shadow-green-950/5 border border-slate-100 space-y-3">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <h3 class="text-sm sm:text-base font-extrabold text-slate-900">Daftar Arsip Waqaf Tersimpan</h3>
+                <input type="text" id="admin-waqaf-filter-input" oninput="renderAdminWaqafList()" placeholder="Filter waqaf..." class="px-3 py-1.5 rounded-xl border border-slate-200 text-xs focus:border-[#1B5E20] focus:outline-none" />
+              </div>
+
+              <div class="overflow-x-auto">
+                <table class="w-full text-left border-collapse text-xs">
+                  <thead>
+                    <tr class="border-b border-slate-200 text-[11px] uppercase text-slate-500 bg-slate-50">
+                      <th class="py-2.5 px-3 font-bold">No. AIW &amp; Ikrar</th>
+                      <th class="py-2.5 px-3 font-bold">Wakif &amp; Nadzir</th>
+                      <th class="py-2.5 px-3 font-bold">Harta &amp; Status</th>
+                      <th class="py-2.5 px-3 font-bold text-right">Aksi</th>
+                    </tr>
+                  </thead>
+                  <tbody id="admin-waqaf-tbody" class="divide-y divide-slate-100">
+                    <!-- Diisi oleh JavaScript -->
+                  </tbody>
+                </table>
+              </div>
             </div>
           </div>
         </div>
@@ -863,38 +1042,43 @@
     </main>
 
     <!-- ===================================================================
-         BOTTOM NAVIGATION BAR (SINKRON DENGAN 5 MENU UTAMA + BERANDA)
+         BOTTOM NAVIGATION BAR (SINKRON DENGAN MENU UTAMA + BERANDA)
     =================================================================== -->
     <nav aria-label="Navigasi Utama" class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-2xl bg-white/95 backdrop-blur-md border-t border-slate-200/80 px-1 py-1.5 z-40">
-      <div class="grid grid-cols-6 gap-0.5">
+      <div class="grid grid-cols-7 gap-0.5">
         <button type="button" onclick="navigateTo('beranda')" id="nav-beranda" class="nav-btn flex flex-col items-center justify-center py-1.5 rounded-xl text-[#1B5E20] font-bold transition">
           <i data-lucide="home" class="w-4 h-4"></i>
-          <span class="text-[9px] sm:text-[10px] mt-1">Beranda</span>
+          <span class="text-[9px] mt-1">Beranda</span>
         </button>
 
         <button type="button" onclick="navigateTo('pernikahan')" id="nav-pernikahan" class="nav-btn flex flex-col items-center justify-center py-1.5 rounded-xl text-slate-500 hover:text-slate-800 font-medium transition">
           <i data-lucide="book-heart" class="w-4 h-4"></i>
-          <span class="text-[9px] sm:text-[10px] mt-1">Data Nikah</span>
+          <span class="text-[9px] mt-1">Nikah</span>
         </button>
 
         <button type="button" onclick="navigateTo('zakat')" id="nav-zakat" class="nav-btn flex flex-col items-center justify-center py-1.5 rounded-xl text-slate-500 hover:text-slate-800 font-medium transition">
           <i data-lucide="calculator" class="w-4 h-4"></i>
-          <span class="text-[9px] sm:text-[10px] mt-1">Zakat</span>
+          <span class="text-[9px] mt-1">Zakat</span>
         </button>
 
         <button type="button" onclick="navigateTo('pegawai')" id="nav-pegawai" class="nav-btn flex flex-col items-center justify-center py-1.5 rounded-xl text-slate-500 hover:text-slate-800 font-medium transition">
           <i data-lucide="users" class="w-4 h-4"></i>
-          <span class="text-[9px] sm:text-[10px] mt-1">Pegawai</span>
+          <span class="text-[9px] mt-1">Pegawai</span>
+        </button>
+
+        <button type="button" onclick="navigateTo('waqaf')" id="nav-waqaf" class="nav-btn flex flex-col items-center justify-center py-1.5 rounded-xl text-slate-500 hover:text-slate-800 font-medium transition">
+          <i data-lucide="landmark" class="w-4 h-4"></i>
+          <span class="text-[9px] mt-1">Waqaf</span>
         </button>
 
         <button type="button" onclick="navigateTo('tanya')" id="nav-tanya" class="nav-btn flex flex-col items-center justify-center py-1.5 rounded-xl text-slate-500 hover:text-slate-800 font-medium transition">
           <i data-lucide="message-circle-question" class="w-4 h-4"></i>
-          <span class="text-[9px] sm:text-[10px] mt-1">Tanya KUA</span>
+          <span class="text-[9px] mt-1">Tanya</span>
         </button>
 
         <button type="button" onclick="navigateTo('admin')" id="nav-admin" class="nav-btn flex flex-col items-center justify-center py-1.5 rounded-xl text-slate-500 hover:text-slate-800 font-medium transition">
           <i data-lucide="shield-check" class="w-4 h-4"></i>
-          <span id="nav-admin-text" class="text-[9px] sm:text-[10px] mt-1">Login</span>
+          <span id="nav-admin-text" class="text-[9px] mt-1">Login</span>
         </button>
       </div>
     </nav>
@@ -966,7 +1150,7 @@
     <div class="bg-white rounded-3xl w-full max-w-xl max-h-[88vh] flex flex-col p-5 shadow-2xl space-y-3">
       <div class="flex items-center justify-between">
         <div>
-          <h3 class="text-base font-extrabold text-slate-900">Google Apps Script (doGet & doPost)</h3>
+          <h3 class="text-base font-extrabold text-slate-900">Google Apps Script (doGet &amp; doPost)</h3>
           <p class="text-xs text-slate-500">Kode backend yang tersinkron dengan Spreadsheet SIPANDA MEKAR.</p>
         </div>
         <button type="button" onclick="closeAppsScriptModal()" class="p-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-600">
@@ -1099,9 +1283,10 @@ function jsonResponse(payload) {
     };
 
     const STORAGE_KEYS = {
-      MARRIAGE: "sipanda_mekar_arsip_v4",
-      STAFF: "sipanda_mekar_pegawai_v4",
-      SESSION: "sipanda_mekar_sesi_v4"
+      MARRIAGE: "sipanda_mekar_arsip_v5",
+      STAFF: "sipanda_mekar_pegawai_v5",
+      WAQAF: "sipanda_mekar_waqaf_v5",
+      SESSION: "sipanda_mekar_sesi_v5"
     };
 
     // Data fallback arsip pernikahan sesuai struktur tab 'pernikahan' di Google Sheets
@@ -1196,6 +1381,52 @@ function jsonResponse(payload) {
         pin: "334455",
         role: "Admin",
         status_akun: "Aktif"
+      }
+    ];
+
+    // Data fallback waqaf sesuai struktur tab 'waqaf' di Google Sheets
+    let WAQAF_DATABASE = [
+      {
+        id: "1",
+        noAiw: "AIW-001/MKB/2026",
+        tglIkrarRaw: "2026-03-12",
+        tglIkrar: "12 Maret 2026",
+        wakif: "H. Saepudin",
+        nadzir: "Nadzir Masjid Jami Al-Ikhlas",
+        jenisHarta: "Tanah & Bangunan Masjid",
+        luasNilai: "450 m2",
+        lokasiWaqaf: "Desa Mekar Baru, Kec. Mekar Baru",
+        peruntukan: "Sarana Ibadah (Masjid)",
+        status: "Terdaftar AIW",
+        sertifikatUrl: ""
+      },
+      {
+        id: "2",
+        noAiw: "AIW-002/MKB/2026",
+        tglIkrarRaw: "2026-06-20",
+        tglIkrar: "20 Juni 2026",
+        wakif: "Hj. Siti Aminah",
+        nadzir: "Yayasan Pendidikan Islam Waliwis",
+        jenisHarta: "Tanah Pendidikan / Madrasah",
+        luasNilai: "600 m2",
+        lokasiWaqaf: "Desa Waliwis, Kec. Mekar Baru",
+        peruntukan: "Madrasah Diniyah",
+        status: "Sertifikat Wakaf Terbit",
+        sertifikatUrl: ""
+      },
+      {
+        id: "3",
+        noAiw: "AIW-003/MKB/2025",
+        tglIkrarRaw: "2025-09-14",
+        tglIkrar: "14 September 2025",
+        wakif: "H. Madsari",
+        nadzir: "BWI Perwakilan Kab. Tangerang",
+        jenisHarta: "Tanah Pemakaman Umum",
+        luasNilai: "1.200 m2",
+        lokasiWaqaf: "Desa Gandaria, Kec. Mekar Baru",
+        peruntukan: "Pemakaman Umum (TPU)",
+        status: "Terdaftar AIW",
+        sertifikatUrl: ""
       }
     ];
 
@@ -1512,6 +1743,13 @@ function jsonResponse(payload) {
             STAFF_DATABASE = parsedS;
           }
         }
+        const rawWaqaf = localStorage.getItem(STORAGE_KEYS.WAQAF);
+        if (rawWaqaf) {
+          const parsedW = JSON.parse(rawWaqaf);
+          if (Array.isArray(parsedW) && parsedW.length > 0) {
+            WAQAF_DATABASE = parsedW;
+          }
+        }
       } catch (e) {
         // Aman
       }
@@ -1521,6 +1759,7 @@ function jsonResponse(payload) {
       try {
         localStorage.setItem(STORAGE_KEYS.MARRIAGE, JSON.stringify(MARRIAGE_DATABASE));
         localStorage.setItem(STORAGE_KEYS.STAFF, JSON.stringify(STAFF_DATABASE));
+        localStorage.setItem(STORAGE_KEYS.WAQAF, JSON.stringify(WAQAF_DATABASE));
       } catch (e) {
         // Aman jika storage penuh
       }
@@ -1529,7 +1768,6 @@ function jsonResponse(payload) {
     async function postToAppsScript(payload) {
       if (!APP_CONFIG.SHEET_API_URL) return false;
       try {
-        // Gunakan text/plain agar Google Apps Script Web App menerima body JSON tanpa preflight CORS OPTIONS
         await fetch(APP_CONFIG.SHEET_API_URL, {
           method: "POST",
           mode: "no-cors",
@@ -1550,6 +1788,7 @@ function jsonResponse(payload) {
       const pillEl = document.getElementById("sheets-connection-pill");
       const staffBadge = document.getElementById("staff-sync-badge");
       const marriageBadge = document.getElementById("marriage-sync-status");
+      const waqafBadge = document.getElementById("waqaf-sync-status");
       const syncIcon = document.getElementById("header-sync-icon");
 
       if (syncIcon) syncIcon.classList.add("animate-spin");
@@ -1611,6 +1850,27 @@ function jsonResponse(payload) {
               syncedFromCloud = true;
             }
 
+            if (Array.isArray(json?.waqaf)) {
+              WAQAF_DATABASE = json.waqaf.map((row, index) => {
+                const rawDate = normalizeSheetDate(row.tanggal_ikrar || row.tglIkrarRaw || "");
+                return {
+                  id: String(row.id || `${index + 1}`),
+                  noAiw: String(row.no_aiw || row.noAiw || "-"),
+                  tglIkrarRaw: rawDate,
+                  tglIkrar: formatTanggalIndo(rawDate || row.tglIkrar),
+                  wakif: String(row.nama_wakif || row.wakif || "-"),
+                  nadzir: String(row.nama_nadzir || row.nadzir || "-"),
+                  jenisHarta: String(row.jenis_harta || row.jenisHarta || "-"),
+                  luasNilai: String(row.luas_nilai || row.luasNilai || "-"),
+                  lokasiWaqaf: String(row.lokasi_waqaf || row.lokasiWaqaf || "Kec. Mekar Baru"),
+                  peruntukan: String(row.peruntukan || "-"),
+                  status: String(row.status || "Terdaftar AIW"),
+                  sertifikatUrl: String(row.sertifikat_url || row.sertifikatUrl || "")
+                };
+              });
+              syncedFromCloud = true;
+            }
+
             if (syncedFromCloud) {
               saveLocalCaches();
             }
@@ -1626,17 +1886,20 @@ function jsonResponse(payload) {
         if (pillEl) pillEl.textContent = "Terhubung Sheets";
         if (staffBadge) staffBadge.textContent = "Sinkron Google Sheets";
         if (marriageBadge) marriageBadge.textContent = "Sinkron Google Sheets";
-        if (showFeedback) showToast("Data berhasil disinkronkan dari Google Sheets.");
+        if (waqafBadge) waqafBadge.textContent = "Sinkron Google Sheets";
+        if (showFeedback) showToast("Data nikah, pegawai & waqaf tersinkron dari Sheets.");
       } else {
         if (pillEl) pillEl.textContent = "Mode Cache Lokal";
         if (staffBadge) staffBadge.textContent = "Data KUA Mekar Baru";
         if (marriageBadge) marriageBadge.textContent = "Arsip Lokal";
-        if (showFeedback) showToast("Memuat data tersimpan (cek izin akses Web App jika perlu).");
+        if (waqafBadge) waqafBadge.textContent = "Arsip Waqaf Lokal";
+        if (showFeedback) showToast("Memuat data tersimpan lokal.");
       }
 
       populatePenghuluSuggestions();
       filterMarriageData();
       renderStaffRoster();
+      filterWaqafData();
       refreshAdminDashboardUI();
     }
 
@@ -1786,7 +2049,7 @@ function jsonResponse(payload) {
               <p class="text-xs font-extrabold uppercase text-[#1B5E20]">KUA Kecamatan Mekar Baru, Kab. Tangerang</p>
             </div>
             <div class="text-center">
-              <h4 class="text-xs font-extrabold uppercase">Bukti Pencatatan & Arsip Nikah</h4>
+              <h4 class="text-xs font-extrabold uppercase">Bukti Pencatatan &amp; Arsip Nikah</h4>
               <p class="text-[11px] font-bold text-[#2c6a46] mt-0.5">No. Akta: ${record.noAkta}</p>
             </div>
             <div class="space-y-2 border-t border-slate-100 pt-2">
@@ -1820,9 +2083,6 @@ function jsonResponse(payload) {
       }
     }
 
-    /**
-     * Unduh PDF dengan jsPDF atau link Drive/PDF yang tersimpan di Google Sheets
-     */
     function downloadMarriagePdf(id) {
       try {
         const record = MARRIAGE_DATABASE.find(m => String(m.id) === String(id));
@@ -1885,7 +2145,6 @@ function jsonResponse(payload) {
           return;
         }
 
-        // Fallback minimal PDF valid menggunakan Blob jika CDN jsPDF tidak dimuat
         const pdfText = [
           "%PDF-1.4",
           "1 0 obj << /Type /Catalog /Pages 2 0 R >> endobj",
@@ -2053,7 +2312,10 @@ function jsonResponse(payload) {
 
       grid.innerHTML = STAFF_DATABASE.map(staff => {
         const fallback = getAvatarFallbackDataUrl(staff.nama);
-        const imgSrc = staff.foto && String(staff.foto).trim() !== "" ? staff.foto : fallback;
+        const rawFoto = String(staff.foto || "").trim();
+        const isValidUrlOrData = rawFoto.startsWith("http://") || rawFoto.startsWith("https://") || rawFoto.startsWith("data:image/");
+        const imgSrc = isValidUrlOrData ? rawFoto : fallback;
+
         return `
           <div class="bg-white rounded-2xl p-3 border border-slate-200/80 shadow-sm flex flex-col items-center text-center">
             <div class="w-full aspect-[4/5] rounded-xl bg-[#f1f9f4] overflow-hidden border border-green-900/10">
@@ -2074,7 +2336,127 @@ function jsonResponse(payload) {
 
     /**
      * =====================================================================
-     * 6. TANYA KUA -> KIRIM KE WHATSAPP 6285111311421
+     * 6. DATA & ARSIP WAQAF (PENCARIAN & FILTER DARI TAB 'waqaf')
+     * =====================================================================
+     */
+    function resetWaqafSearch() {
+      const searchEl = document.getElementById("waqaf-search-input");
+      const statusEl = document.getElementById("waqaf-status-filter");
+      if (searchEl) searchEl.value = "";
+      if (statusEl) statusEl.value = "ALL";
+      filterWaqafData();
+    }
+
+    function filterWaqafData() {
+      try {
+        const keyword = (document.getElementById("waqaf-search-input")?.value || "").trim().toLowerCase();
+        const statusFilter = document.getElementById("waqaf-status-filter")?.value || "ALL";
+        const clearBtn = document.getElementById("clear-waqaf-search-btn");
+
+        if (clearBtn) {
+          clearBtn.classList.toggle("hidden", keyword.length === 0);
+        }
+
+        const results = WAQAF_DATABASE.filter(item => {
+          const matchKeyword =
+            !keyword ||
+            String(item.noAiw || "").toLowerCase().includes(keyword) ||
+            String(item.wakif || "").toLowerCase().includes(keyword) ||
+            String(item.nadzir || "").toLowerCase().includes(keyword) ||
+            String(item.lokasiWaqaf || "").toLowerCase().includes(keyword) ||
+            String(item.peruntukan || "").toLowerCase().includes(keyword);
+
+          const matchStatus = statusFilter === "ALL" || item.status === statusFilter;
+          return matchKeyword && matchStatus;
+        });
+
+        const countLabel = document.getElementById("waqaf-count-label");
+        if (countLabel) {
+          countLabel.textContent = `Menampilkan ${results.length} data`;
+        }
+
+        renderWaqafResults(results);
+      } catch (e) {
+        // Aman
+      }
+    }
+
+    function renderWaqafResults(list) {
+      const container = document.getElementById("waqaf-results-container");
+      if (!container) return;
+
+      if (!Array.isArray(list) || list.length === 0) {
+        container.innerHTML = `
+          <div class="bg-white rounded-3xl p-7 text-center border border-slate-100 shadow-sm">
+            <div class="w-12 h-12 rounded-2xl bg-slate-100 text-slate-400 flex items-center justify-center mx-auto mb-2.5">
+              <i data-lucide="landmark" class="w-6 h-6"></i>
+            </div>
+            <h4 class="text-sm font-bold text-slate-800">Data Waqaf Tidak Ditemukan</h4>
+            <p class="text-xs text-slate-500 mt-1">Periksa kembali nomor AIW, nama wakif, nadzir, atau lokasi waqaf.</p>
+          </div>
+        `;
+        refreshIcons();
+        return;
+      }
+
+      container.innerHTML = list.map(item => `
+        <div class="bg-white rounded-3xl p-4 sm:p-5 shadow-md shadow-green-950/5 border border-slate-100 space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2 pb-2.5 border-b border-slate-100">
+            <div>
+              <span class="text-[10px] font-bold uppercase tracking-wider text-slate-400 block">Nomor AIW</span>
+              <span class="text-xs sm:text-sm font-extrabold text-[#1B5E20]">${item.noAiw}</span>
+            </div>
+            <span class="inline-flex items-center gap-1 text-[11px] font-bold px-2.5 py-1 rounded-full ${
+              item.status === "Sertifikat Wakaf Terbit"
+                ? "bg-[#f1f9f4] text-[#1B5E20] border border-[#2c6a46]/20"
+                : "bg-teal-50 text-teal-800 border border-teal-200"
+            }">
+              <i data-lucide="file-check-2" class="w-3.5 h-3.5"></i>
+              <span>${item.status}</span>
+            </span>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 bg-[#f7faf8] p-3 rounded-2xl border border-slate-200/70">
+            <div>
+              <span class="text-[10px] font-bold uppercase text-slate-400">Nama Wakif</span>
+              <p class="text-xs sm:text-sm font-extrabold text-slate-900 mt-0.5">${item.wakif}</p>
+            </div>
+            <div>
+              <span class="text-[10px] font-bold uppercase text-slate-400">Nama Nadzir</span>
+              <p class="text-xs sm:text-sm font-extrabold text-slate-900 mt-0.5">${item.nadzir}</p>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs text-slate-600">
+            <div><strong class="text-slate-800">Jenis Harta:</strong> ${item.jenisHarta}</div>
+            <div><strong class="text-slate-800">Luas / Nilai:</strong> ${item.luasNilai}</div>
+            <div><strong class="text-slate-800">Tgl. Ikrar:</strong> ${item.tglIkrar}</div>
+            <div><strong class="text-slate-800">Peruntukan:</strong> ${item.peruntukan}</div>
+          </div>
+
+          <div class="pt-2 border-t border-slate-100 flex flex-wrap items-center justify-between gap-2 text-xs">
+            <span class="text-slate-600 flex items-center gap-1">
+              <i data-lucide="map-pin" class="w-3.5 h-3.5 text-[#1B5E20] shrink-0"></i>
+              <span>${item.lokasiWaqaf}</span>
+            </span>
+            ${
+              item.sertifikatUrl
+                ? `<a href="${item.sertifikatUrl}" target="_blank" rel="noopener noreferrer" class="font-bold text-[#1B5E20] hover:underline inline-flex items-center gap-1">
+                    <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+                    <span>Sertifikat</span>
+                  </a>`
+                : ""
+            }
+          </div>
+        </div>
+      `).join("");
+
+      refreshIcons();
+    }
+
+    /**
+     * =====================================================================
+     * 7. TANYA KUA -> KIRIM KE WHATSAPP 6285111311421
      * =====================================================================
      */
     function sendConsultToWhatsApp(event) {
@@ -2110,7 +2492,7 @@ function jsonResponse(payload) {
 
     /**
      * =====================================================================
-     * 7. LOGIN PEGAWAI (VALIDASI TAB 'pegawai' & CATAT KE 'log_login')
+     * 8. LOGIN PEGAWAI & PANEL KELOLA ARSIP (PERNIKAHAN & WAQAF)
      * =====================================================================
      */
     function restoreStaffSession() {
@@ -2189,7 +2571,6 @@ function jsonResponse(payload) {
           refreshAdminDashboardUI();
           showToast(`Login berhasil: ${currentStaffSession.nama}`);
 
-          // Catat aktivitas login ke tab 'log_login' di Google Sheets
           postToAppsScript({
             action: "add",
             sheet: "log_login",
@@ -2202,7 +2583,7 @@ function jsonResponse(payload) {
               jabatan: currentStaffSession.jabatan,
               role: currentStaffSession.role,
               status: "Berhasil",
-              keterangan: "Login ke Panel Kelola Arsip Pernikahan"
+              keterangan: "Login ke Panel Kelola Arsip Pernikahan & Waqaf"
             }
           });
         } else {
@@ -2221,6 +2602,7 @@ function jsonResponse(payload) {
         // Aman
       }
       resetAdminMarriageForm();
+      resetAdminWaqafForm();
       updateAuthUIState();
       showToast("Anda telah keluar dari sesi pegawai.");
     }
@@ -2251,6 +2633,32 @@ function jsonResponse(payload) {
         if (homeLabel) homeLabel.textContent = "Login Pegawai";
         homeBadge?.classList.add("hidden");
         if (navText) navText.textContent = "Login";
+      }
+      refreshIcons();
+    }
+
+    function switchAdminDataTab(tabKey) {
+      const panelNikah = document.getElementById("admin-panel-pernikahan");
+      const panelWaqaf = document.getElementById("admin-panel-waqaf");
+      const tabNikah = document.getElementById("admin-tab-pernikahan");
+      const tabWaqaf = document.getElementById("admin-tab-waqaf");
+
+      if (tabKey === "waqaf") {
+        panelNikah?.classList.add("hidden");
+        panelWaqaf?.classList.remove("hidden");
+        tabWaqaf?.classList.add("bg-[#1B5E20]", "text-white");
+        tabWaqaf?.classList.remove("text-slate-600", "hover:bg-slate-100");
+        tabNikah?.classList.remove("bg-[#1B5E20]", "text-white");
+        tabNikah?.classList.add("text-slate-600", "hover:bg-slate-100");
+        renderAdminWaqafList();
+      } else {
+        panelWaqaf?.classList.add("hidden");
+        panelNikah?.classList.remove("hidden");
+        tabNikah?.classList.add("bg-[#1B5E20]", "text-white");
+        tabNikah?.classList.remove("text-slate-600", "hover:bg-slate-100");
+        tabWaqaf?.classList.remove("bg-[#1B5E20]", "text-white");
+        tabWaqaf?.classList.add("text-slate-600", "hover:bg-slate-100");
+        renderAdminMarriageList();
       }
       refreshIcons();
     }
@@ -2293,8 +2701,8 @@ function jsonResponse(payload) {
       }
     }
 
-    function getNextMarriageId() {
-      const numericIds = MARRIAGE_DATABASE
+    function getNextNumericId(arr) {
+      const numericIds = (arr || [])
         .map(m => Number(m.id))
         .filter(n => Number.isFinite(n) && n > 0);
       if (numericIds.length === 0) return "1";
@@ -2347,7 +2755,7 @@ function jsonResponse(payload) {
           }
         } else {
           targetRecord = {
-            id: getNextMarriageId(),
+            id: getNextNumericId(MARRIAGE_DATABASE),
             noAkta,
             tglAkadRaw: tglRaw,
             tglAkad: tglFormatted,
@@ -2364,7 +2772,7 @@ function jsonResponse(payload) {
 
         saveLocalCaches();
         filterMarriageData();
-        refreshAdminDashboardUI();
+        renderAdminMarriageList();
         resetAdminMarriageForm();
 
         if (targetRecord) {
@@ -2385,7 +2793,7 @@ function jsonResponse(payload) {
           });
         }
 
-        showToast(editId ? "Data diperbarui & disinkronkan ke Sheets." : "Data baru disimpan & dikirim ke Sheets.");
+        showToast(editId ? "Data nikah diperbarui & disinkronkan ke Sheets." : "Data nikah baru disimpan ke Sheets.");
       } catch (e) {
         showToast("Gagal menyimpan data arsip.");
       }
@@ -2455,7 +2863,7 @@ function jsonResponse(payload) {
         const [deleted] = MARRIAGE_DATABASE.splice(idx, 1);
         saveLocalCaches();
         filterMarriageData();
-        refreshAdminDashboardUI();
+        renderAdminMarriageList();
 
         if (deleted) {
           await postToAppsScript({
@@ -2471,8 +2879,175 @@ function jsonResponse(payload) {
       }
     }
 
+    async function saveWaqafRecord(event) {
+      event.preventDefault();
+      try {
+        const editId = (document.getElementById("edit-waqaf-id")?.value || "").trim();
+        const noAiw = (document.getElementById("input-no-aiw")?.value || "").trim();
+        const tglRaw = (document.getElementById("input-tgl-ikrar")?.value || "").trim();
+        const wakif = (document.getElementById("input-wakif")?.value || "").trim();
+        const nadzir = (document.getElementById("input-nadzir")?.value || "").trim();
+        const jenisHarta = (document.getElementById("input-jenis-harta")?.value || "").trim();
+        const luasNilai = (document.getElementById("input-luas-nilai")?.value || "").trim();
+        const lokasiWaqaf = (document.getElementById("input-lokasi-waqaf")?.value || "").trim();
+        const peruntukan = (document.getElementById("input-peruntukan")?.value || "").trim();
+        const status = document.getElementById("input-waqaf-status")?.value || "Terdaftar AIW";
+        const sertifikatUrl = (document.getElementById("input-sertifikat-url")?.value || "").trim();
+
+        if (!noAiw || !tglRaw || !wakif || !nadzir || !jenisHarta || !luasNilai || !lokasiWaqaf || !peruntukan) {
+          showToast("Lengkapi seluruh kolom waqaf bertanda bintang (*).");
+          return;
+        }
+
+        const tglFormatted = formatTanggalIndo(tglRaw);
+        let actionName = "add";
+        let targetWaqaf = null;
+
+        if (editId) {
+          actionName = "update";
+          const idx = WAQAF_DATABASE.findIndex(w => String(w.id) === String(editId));
+          if (idx !== -1) {
+            WAQAF_DATABASE[idx] = {
+              ...WAQAF_DATABASE[idx],
+              noAiw,
+              tglIkrarRaw: tglRaw,
+              tglIkrar: tglFormatted,
+              wakif,
+              nadzir,
+              jenisHarta,
+              luasNilai,
+              lokasiWaqaf,
+              peruntukan,
+              status,
+              sertifikatUrl
+            };
+            targetWaqaf = WAQAF_DATABASE[idx];
+          }
+        } else {
+          targetWaqaf = {
+            id: getNextNumericId(WAQAF_DATABASE),
+            noAiw,
+            tglIkrarRaw: tglRaw,
+            tglIkrar: tglFormatted,
+            wakif,
+            nadzir,
+            jenisHarta,
+            luasNilai,
+            lokasiWaqaf,
+            peruntukan,
+            status,
+            sertifikatUrl
+          };
+          WAQAF_DATABASE.unshift(targetWaqaf);
+        }
+
+        saveLocalCaches();
+        filterWaqafData();
+        renderAdminWaqafList();
+        resetAdminWaqafForm();
+
+        if (targetWaqaf) {
+          await postToAppsScript({
+            action: actionName,
+            sheet: "waqaf",
+            data: {
+              id: targetWaqaf.id,
+              no_aiw: targetWaqaf.noAiw,
+              tanggal_ikrar: targetWaqaf.tglIkrarRaw,
+              nama_wakif: targetWaqaf.wakif,
+              nama_nadzir: targetWaqaf.nadzir,
+              jenis_harta: targetWaqaf.jenisHarta,
+              luas_nilai: targetWaqaf.luasNilai,
+              lokasi_waqaf: targetWaqaf.lokasiWaqaf,
+              peruntukan: targetWaqaf.peruntukan,
+              status: targetWaqaf.status,
+              sertifikat_url: targetWaqaf.sertifikatUrl || ""
+            }
+          });
+        }
+
+        showToast(editId ? "Data waqaf diperbarui & disinkronkan ke Sheets." : "Data waqaf baru disimpan ke Sheets.");
+      } catch (e) {
+        showToast("Gagal menyimpan data waqaf.");
+      }
+    }
+
+    function editWaqafRecord(id) {
+      try {
+        const rec = WAQAF_DATABASE.find(w => String(w.id) === String(id));
+        if (!rec) return;
+
+        document.getElementById("edit-waqaf-id").value = rec.id;
+        document.getElementById("input-no-aiw").value = rec.noAiw || "";
+        document.getElementById("input-tgl-ikrar").value = rec.tglIkrarRaw || "";
+        document.getElementById("input-wakif").value = rec.wakif || "";
+        document.getElementById("input-nadzir").value = rec.nadzir || "";
+        document.getElementById("input-jenis-harta").value = rec.jenisHarta || "";
+        document.getElementById("input-luas-nilai").value = rec.luasNilai || "";
+        document.getElementById("input-lokasi-waqaf").value = rec.lokasiWaqaf || "";
+        document.getElementById("input-peruntukan").value = rec.peruntukan || "";
+        document.getElementById("input-waqaf-status").value = rec.status || "Terdaftar AIW";
+        document.getElementById("input-sertifikat-url").value = rec.sertifikatUrl || "";
+
+        const titleEl = document.getElementById("admin-waqaf-form-title");
+        const btnEl = document.getElementById("submit-admin-waqaf-btn");
+        const cancelEl = document.getElementById("cancel-waqaf-edit-btn");
+
+        if (titleEl) titleEl.textContent = `Edit Waqaf: ${rec.noAiw}`;
+        if (btnEl) btnEl.innerHTML = `<i data-lucide="check-circle" class="w-4 h-4"></i><span>Perbarui Data Waqaf</span>`;
+        cancelEl?.classList.remove("hidden");
+        refreshIcons();
+      } catch (e) {
+        // Aman
+      }
+    }
+
+    function resetAdminWaqafForm() {
+      try {
+        document.getElementById("admin-waqaf-form")?.reset();
+        const idEl = document.getElementById("edit-waqaf-id");
+        if (idEl) idEl.value = "";
+
+        const titleEl = document.getElementById("admin-waqaf-form-title");
+        const btnEl = document.getElementById("submit-admin-waqaf-btn");
+        const cancelEl = document.getElementById("cancel-waqaf-edit-btn");
+
+        if (titleEl) titleEl.textContent = "Tambah Data Waqaf";
+        if (btnEl) btnEl.innerHTML = `<i data-lucide="save" class="w-4 h-4"></i><span>Simpan Data Waqaf ke Google Sheets</span>`;
+        cancelEl?.classList.add("hidden");
+        refreshIcons();
+      } catch (e) {
+        // Aman
+      }
+    }
+
+    async function deleteWaqafRecord(id) {
+      try {
+        const idx = WAQAF_DATABASE.findIndex(w => String(w.id) === String(id));
+        if (idx === -1) return;
+
+        const [deleted] = WAQAF_DATABASE.splice(idx, 1);
+        saveLocalCaches();
+        filterWaqafData();
+        renderAdminWaqafList();
+
+        if (deleted) {
+          await postToAppsScript({
+            action: "delete",
+            sheet: "waqaf",
+            id: deleted.id
+          });
+        }
+
+        showToast(`Data waqaf ${deleted?.noAiw || ""} dihapus.`);
+      } catch (e) {
+        // Aman
+      }
+    }
+
     function refreshAdminDashboardUI() {
       renderAdminMarriageList();
+      renderAdminWaqafList();
     }
 
     function renderAdminMarriageList() {
@@ -2524,9 +3099,59 @@ function jsonResponse(payload) {
       refreshIcons();
     }
 
+    function renderAdminWaqafList() {
+      const tbody = document.getElementById("admin-waqaf-tbody");
+      if (!tbody) return;
+
+      const filterText = (document.getElementById("admin-waqaf-filter-input")?.value || "").trim().toLowerCase();
+      const rows = WAQAF_DATABASE.filter(item =>
+        !filterText ||
+        String(item.noAiw || "").toLowerCase().includes(filterText) ||
+        String(item.wakif || "").toLowerCase().includes(filterText) ||
+        String(item.nadzir || "").toLowerCase().includes(filterText) ||
+        String(item.lokasiWaqaf || "").toLowerCase().includes(filterText)
+      );
+
+      if (rows.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="4" class="py-5 text-center text-slate-400">Belum ada data waqaf sesuai filter.</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = rows.map(item => `
+        <tr>
+          <td class="py-3 px-3 align-top">
+            <p class="font-bold text-[#1B5E20]">${item.noAiw}</p>
+            <p class="text-[11px] text-slate-500">${item.tglIkrar}</p>
+          </td>
+          <td class="py-3 px-3 align-top">
+            <p class="font-bold text-slate-900">${item.wakif}</p>
+            <p class="text-[11px] text-slate-600">${item.nadzir}</p>
+          </td>
+          <td class="py-3 px-3 align-top">
+            <p class="text-[11px] text-slate-700">${item.jenisHarta} (${item.luasNilai})</p>
+            <span class="inline-block text-[10px] font-bold px-2 py-0.5 rounded-full mt-1 ${
+              item.status === "Sertifikat Wakaf Terbit"
+                ? "bg-[#f1f9f4] text-[#1B5E20]"
+                : "bg-teal-50 text-teal-800"
+            }">${item.status}</span>
+          </td>
+          <td class="py-3 px-3 align-top text-right whitespace-nowrap">
+            <button type="button" onclick="editWaqafRecord('${item.id}')" title="Edit" class="p-1.5 rounded-lg bg-amber-50 hover:bg-amber-100 text-amber-800 transition mr-1">
+              <i data-lucide="pencil" class="w-3.5 h-3.5"></i>
+            </button>
+            <button type="button" onclick="deleteWaqafRecord('${item.id}')" title="Hapus" class="p-1.5 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-700 transition">
+              <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+            </button>
+          </td>
+        </tr>
+      `).join("");
+
+      refreshIcons();
+    }
+
     /**
      * =====================================================================
-     * 8. MODAL KODE HTML & GOOGLE APPS SCRIPT
+     * 9. MODAL KODE HTML & GOOGLE APPS SCRIPT
      * =====================================================================
      */
     function openSourceModal() {
