@@ -3,8 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>SiPanda Mekar - KUA Kec. Mekar Baru</title>
-  <link rel="icon" type="image/png" href="https://upload.wikimedia.org/wikipedia/commons/9/9a/Kementerian_Agama_new_logo.png" />
+  <title>KUA MEKAR BARU — SiPanda Mekar Kab. Tangerang</title>
   <meta name="description" content="Sistem Pencatatan dan Arsip Nikah & Waqaf Digital Mekar Baru - KUA Kecamatan Mekar Baru, Kabupaten Tangerang" />
 
   <!-- Google Fonts: Plus Jakarta Sans -->
@@ -125,20 +124,20 @@
 
       <div class="flex items-center justify-between gap-3 relative z-10">
         <div onclick="navigateTo('beranda')" class="flex items-center gap-3 cursor-pointer min-w-0">
-          <!-- Logo Kementerian Agama RI -->
-          <div class="w-12 h-12 rounded-2xl bg-white/15 backdrop-blur-sm border border-white/25 p-1.5 flex items-center justify-center shrink-0">
-            <img
-              src="https://upload.wikimedia.org/wikipedia/commons/9/9a/Kementerian_Agama_new_logo.png"
-              alt="Logo Kementerian Agama RI"
-              class="w-full h-full object-contain"
-            />
-          </div>
+       <!-- Logo Kementerian Agama RI -->
+  <div class="w-12 h-12 flex items-center justify-center shrink-0">
+    <img
+      src="https://upload.wikimedia.org/wikipedia/commons/9/9a/Kementerian_Agama_new_logo.png"
+      alt="Logo Kementerian Agama RI"
+      class="w-full h-full object-contain"
+    />
+  </div>
           <div class="min-w-0">
             <div class="flex items-center gap-2 flex-wrap">
               <h1 class="text-lg sm:text-xl font-extrabold tracking-tight leading-none text-white truncate">KUA MEKAR BARU</h1>
               <span class="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-amber-400/20 text-amber-200 border border-amber-300/30">KAB. TANGERANG</span>
             </div>
-            <p class="text-xs text-green-100/95 font-medium mt-1 truncate">Kode ID KUA: 3603331</p>
+            <p class="text-xs text-green-100/95 font-medium mt-1 truncate">ID KUA: 123456</p>
           </div>
         </div>
       </div>
@@ -868,10 +867,10 @@
                 </div>
 
                 <div class="p-3 rounded-xl bg-slate-50 border border-dashed border-slate-300">
-                  <label for="input-pdf-file" class="block text-xs font-bold text-slate-700 mb-1">Atau Upload File PDF Lokal (Maks. 1,5 MB)</label>
+                  <label for="input-pdf-file" class="block text-xs font-bold text-slate-700 mb-1">Upload File PDF ke Google Drive (Maks. 1,5 MB)</label>
                   <input type="file" id="input-pdf-file" accept="application/pdf" onchange="handlePdfFileUpload(event)" class="block w-full text-xs text-slate-600 file:mr-3 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-bold file:bg-[#d8eedf] file:text-[#1B5E20] hover:file:bg-green-200 cursor-pointer" />
                   <p id="uploaded-pdf-status" class="text-[11px] text-slate-500 mt-1">
-                    Jika kosong, sistem otomatis membuat PDF salinan arsip saat tombol Unduh PDF diklik.
+                    File PDF yang dipilih akan otomatis diunggah ke folder Google Drive &amp; ditautkan ke kolom pdf_url.
                   </p>
                 </div>
 
@@ -1109,10 +1108,10 @@
     };
 
     const STORAGE_KEYS = {
-      MARRIAGE: "sipanda_mekar_arsip_v6",
-      STAFF: "sipanda_mekar_pegawai_v6",
-      WAQAF: "sipanda_mekar_waqaf_v6",
-      SESSION: "sipanda_mekar_sesi_v6"
+      MARRIAGE: "sipanda_mekar_arsip_v7",
+      STAFF: "sipanda_mekar_pegawai_v7",
+      WAQAF: "sipanda_mekar_waqaf_v7",
+      SESSION: "sipanda_mekar_sesi_v7"
     };
 
     let MARRIAGE_DATABASE = [
@@ -1263,6 +1262,7 @@
 
     let currentStatusFilter = "ALL";
     let uploadedPdfDataUrl = "";
+    let uploadedPdfFileName = "";
     let currentStaffSession = null;
     let clockIntervalId = null;
 
@@ -2520,6 +2520,7 @@
         const statusEl = document.getElementById("uploaded-pdf-status");
         if (!file) {
           uploadedPdfDataUrl = "";
+          uploadedPdfFileName = "";
           return;
         }
         if (file.type !== "application/pdf") {
@@ -2536,8 +2537,9 @@
         const reader = new FileReader();
         reader.onload = function (e) {
           uploadedPdfDataUrl = String(e?.target?.result || "");
+          uploadedPdfFileName = file.name;
           if (statusEl) {
-            statusEl.textContent = `File PDF siap disimpan: ${file.name}`;
+            statusEl.textContent = `File PDF siap diunggah ke Drive: ${file.name}`;
           }
         };
         reader.readAsDataURL(file);
@@ -2574,7 +2576,9 @@
 
         const tahun = tglRaw.substring(0, 4);
         const tglFormatted = formatTanggalIndo(tglRaw);
-        const chosenPdf = uploadedPdfDataUrl || pdfUrlInput || "";
+        const pdfBase64ToSend = uploadedPdfDataUrl || "";
+        const safeFileName = uploadedPdfFileName || `Arsip_Nikah_${noAkta.replace(/[^a-zA-Z0-9_-]/g, "_")}.pdf`;
+        const chosenPdfUrl = pdfBase64ToSend ? "" : (pdfUrlInput || "");
 
         let actionName = "add";
         let targetRecord = null;
@@ -2594,7 +2598,7 @@
               lokasiAkad,
               penghulu,
               status,
-              pdfUrl: chosenPdf || MARRIAGE_DATABASE[idx].pdfUrl || ""
+              pdfUrl: chosenPdfUrl || (pdfBase64ToSend ? "" : (MARRIAGE_DATABASE[idx].pdfUrl || ""))
             };
             targetRecord = MARRIAGE_DATABASE[idx];
           }
@@ -2610,7 +2614,7 @@
             lokasiAkad,
             penghulu,
             status,
-            pdfUrl: chosenPdf
+            pdfUrl: chosenPdfUrl
           };
           MARRIAGE_DATABASE.unshift(targetRecord);
         }
@@ -2625,6 +2629,8 @@
           await postToAppsScript({
             action: actionName,
             sheet: "pernikahan",
+            pdf_base64: pdfBase64ToSend,
+            pdf_filename: pdfBase64ToSend ? safeFileName : "",
             data: {
               id: targetRecord.id,
               no_akta: targetRecord.noAkta,
@@ -2634,12 +2640,16 @@
               lokasi_akad: targetRecord.lokasiAkad,
               penghulu: targetRecord.penghulu,
               status: targetRecord.status,
-              pdf_url: String(targetRecord.pdfUrl || "").startsWith("data:") ? "" : (targetRecord.pdfUrl || "")
+              pdf_url: targetRecord.pdfUrl || ""
             }
           });
         }
 
-        showToast(editId ? "Data nikah diperbarui & disinkronkan ke Sheets." : "Data nikah baru disimpan ke Sheets.");
+        showToast(
+          pdfBase64ToSend
+            ? "Data & file PDF dikirim ke Google Drive & Sheets."
+            : (editId ? "Data nikah diperbarui & disinkronkan ke Sheets." : "Data nikah baru disimpan ke Sheets.")
+        );
       } catch (e) {
         showToast("Gagal menyimpan data arsip.");
       }
@@ -2661,6 +2671,7 @@
         document.getElementById("input-status").value = rec.status || "Arsip Terverifikasi";
         document.getElementById("input-pdf-url").value = rec.pdfUrl && !String(rec.pdfUrl).startsWith("data:") ? rec.pdfUrl : "";
         uploadedPdfDataUrl = "";
+        uploadedPdfFileName = "";
 
         const titleEl = document.getElementById("admin-form-title");
         const btnEl = document.getElementById("submit-admin-marriage-btn");
@@ -2686,10 +2697,11 @@
         if (penghuluEl) penghuluEl.value = "";
         populatePenghuluSuggestions();
         uploadedPdfDataUrl = "";
+        uploadedPdfFileName = "";
 
         const statusEl = document.getElementById("uploaded-pdf-status");
         if (statusEl) {
-          statusEl.textContent = "Jika kosong, sistem otomatis membuat PDF salinan arsip saat tombol Unduh PDF diklik.";
+          statusEl.textContent = "File PDF yang dipilih akan otomatis diunggah ke folder Google Drive & ditautkan ke kolom pdf_url.";
         }
 
         const titleEl = document.getElementById("admin-form-title");
