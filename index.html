@@ -1983,18 +1983,17 @@ function getEmbeddablePdfUrl(rawUrl) {
           </div>
         `;
 
-        body.innerHTML = hasPdf
+       body.innerHTML = hasPdf
           ? `
             <div class="rounded-2xl overflow-hidden border border-slate-200 bg-slate-900">
               <iframe
                 src="${embedUrl}"
-                class="w-full h-[55vh] min-h-[340px] border-0 bg-white"
+                class="w-full h-[65vh] min-h-[420px] border-0 bg-white"
                 allow="autoplay"
                 loading="lazy"
                 title="Pratinjau PDF Arsip Nikah"
               ></iframe>
             </div>
-            ${infoCardHtml}
           `
           : `
             ${infoCardHtml}
