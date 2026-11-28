@@ -169,7 +169,7 @@
     <main class="px-4 sm:px-6 -mt-16 relative z-20 flex-1 space-y-5">
 
       <!-- -----------------------------------------------------------------
-           1. HALAMAN BERANDA
+1. HALAMAN BERANDA
       ------------------------------------------------------------------ -->
       <section id="page-beranda" class="page-section active space-y-5">
         <!-- Kartu Jadwal Sholat Kecamatan Mekar Baru -->
@@ -308,7 +308,7 @@
       </section>
 
       <!-- -----------------------------------------------------------------
-           2. HALAMAN DATA PERNIKAHAN (PENCARIAN & UNDUH PDF)
+2. HALAMAN DATA PERNIKAHAN (PENCARIAN & UNDUH PDF)
       ------------------------------------------------------------------ -->
       <section id="page-pernikahan" class="page-section space-y-4">
         <div class="flex items-center justify-between">
@@ -391,7 +391,7 @@
       </section>
 
       <!-- -----------------------------------------------------------------
-           3. HALAMAN KALKULATOR ZAKAT (MADZHAB SYAFI'I)
+3. HALAMAN KALKULATOR ZAKAT (MADZHAB SYAFI'I)
       ------------------------------------------------------------------ -->
       <section id="page-zakat" class="page-section space-y-4">
         <div class="flex items-center justify-between">
@@ -569,9 +569,8 @@
           </div>
         </div>
       </section>
-
       <!-- -----------------------------------------------------------------
-           4. HALAMAN DAFTAR PEGAWAI
+4. HALAMAN DAFTAR PEGAWAI
       ------------------------------------------------------------------ -->
       <section id="page-pegawai" class="page-section space-y-4">
         <div class="flex items-center justify-between">
@@ -598,7 +597,7 @@
       </section>
 
       <!-- -----------------------------------------------------------------
-           5. HALAMAN WAQAF (DATA AIW & TANAH WAQAF DARI GOOGLE SHEETS)
+5. HALAMAN WAQAF (DATA AIW & TANAH WAQAF DARI GOOGLE SHEETS)
       ------------------------------------------------------------------ -->
       <section id="page-waqaf" class="page-section space-y-4">
         <div class="flex items-center justify-between">
@@ -659,7 +658,7 @@
       </section>
 
       <!-- -----------------------------------------------------------------
-           6. HALAMAN TANYA KUA (FORM KE WHATSAPP 6285111311421)
+6. HALAMAN TANYA KUA (FORM KE WHATSAPP 6285111311421)
       ------------------------------------------------------------------ -->
       <section id="page-tanya" class="page-section space-y-4">
         <div class="flex items-center justify-between">
@@ -681,7 +680,7 @@
           <form id="whatsapp-consult-form" onsubmit="sendConsultToWhatsApp(event)" class="space-y-4">
             <div>
               <label for="consult-category" class="block text-xs font-extrabold uppercase tracking-wider text-slate-700 mb-1.5">
-                1. Kategori Pertanyaan
+1. Kategori Pertanyaan
               </label>
               <select id="consult-category" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-slate-50 text-xs sm:text-sm font-bold text-slate-800 focus:border-[#1B5E20] focus:bg-white focus:outline-none">
                 <option value="Pernikahan">Pernikahan</option>
@@ -704,7 +703,7 @@
 
             <div>
               <label for="consult-description" class="block text-xs font-extrabold uppercase tracking-wider text-slate-700 mb-1.5">
-                2. Deskripsi Masalah / Pertanyaan
+2. Deskripsi Masalah / Pertanyaan
               </label>
               <textarea
                 id="consult-description"
@@ -724,7 +723,7 @@
       </section>
 
       <!-- -----------------------------------------------------------------
-           7. HALAMAN LOGIN PEGAWAI & PANEL KELOLA ARSIP (NIKAH & WAQAF)
+7. HALAMAN LOGIN PEGAWAI & PANEL KELOLA ARSIP (NIKAH & WAQAF)
       ------------------------------------------------------------------ -->
       <section id="page-admin" class="page-section space-y-4">
         <div class="flex items-center justify-between">
@@ -1101,7 +1100,6 @@
     <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-400 shrink-0"></i>
     <span id="toast-message">Berhasil</span>
   </div>
-
   <!-- =====================================================================
        JAVASCRIPT UTAMA SIPANDA MEKAR (TERHUBUNG GOOGLE SHEETS & APPS SCRIPT)
   ===================================================================== -->
@@ -1122,7 +1120,8 @@
       MARRIAGE: "sipanda_mekar_arsip_v7",
       STAFF: "sipanda_mekar_pegawai_v7",
       WAQAF: "sipanda_mekar_waqaf_v7",
-      SESSION: "sipanda_mekar_sesi_v7"
+      SESSION: "sipanda_mekar_sesi_v7",
+      PENDING_SYNC: "sipanda_mekar_pending_sync_v7"
     };
 
     let MARRIAGE_DATABASE = [
@@ -1356,9 +1355,9 @@
     }
 
     /**
-     * =====================================================================
-     * 1. JADWAL SHOLAT KEC. MEKAR BARU (-6.0772, 106.3578)
-     * =====================================================================
+- =====================================================================
+- 1. JADWAL SHOLAT KEC. MEKAR BARU (-6.0772, 106.3578)
+- =====================================================================
      */
     async function initPrayerTimes() {
       const now = new Date();
@@ -1506,9 +1505,9 @@
     }
 
     /**
-     * =====================================================================
-     * 2. SINKRONISASI DATA GOOGLE SHEETS & GOOGLE APPS SCRIPT
-     * =====================================================================
+- =====================================================================
+- 2. SINKRONISASI DATA GOOGLE SHEETS & GOOGLE APPS SCRIPT
+- =====================================================================
      */
     function normalizeSheetDate(rawVal) {
       if (!rawVal) return "";
@@ -1586,8 +1585,47 @@
       }
     }
 
-    async function postToAppsScript(payload) {
-      if (!APP_CONFIG.SHEET_API_URL) return false;
+    function queuePendingSync(payload) {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEYS.PENDING_SYNC);
+        const queue = raw ? JSON.parse(raw) : [];
+        if (Array.isArray(queue)) {
+          queue.push({
+            queuedAt: Date.now(),
+            payload
+          });
+          localStorage.setItem(STORAGE_KEYS.PENDING_SYNC, JSON.stringify(queue.slice(-30)));
+        }
+      } catch (e) {
+        // Aman
+      }
+    }
+
+    async function sendSinglePost(payload) {
+      if (!APP_CONFIG.SHEET_API_URL) return { ok: false, json: null };
+
+      try {
+        const res = await fetch(APP_CONFIG.SHEET_API_URL, {
+          method: "POST",
+          redirect: "follow",
+          headers: {
+            "Content-Type": "text/plain;charset=utf-8"
+          },
+          body: JSON.stringify(payload)
+        });
+        if (res.ok) {
+          const text = await res.text();
+          try {
+            const parsed = JSON.parse(text);
+            return { ok: parsed?.status !== "error", json: parsed };
+          } catch (parseErr) {
+            return { ok: true, json: null };
+          }
+        }
+      } catch (corsOrNetErr) {
+        // Fallback ke no-cors agar request tetap terkirim ke Apps Script
+      }
+
       try {
         await fetch(APP_CONFIG.SHEET_API_URL, {
           method: "POST",
@@ -1597,14 +1635,45 @@
           },
           body: JSON.stringify(payload)
         });
-        return true;
+        return { ok: true, json: null };
       } catch (err) {
-        return false;
+        return { ok: false, json: null };
       }
+    }
+
+    async function flushPendingSyncQueue() {
+      if (!APP_CONFIG.SHEET_API_URL) return;
+      try {
+        const raw = localStorage.getItem(STORAGE_KEYS.PENDING_SYNC);
+        const queue = raw ? JSON.parse(raw) : [];
+        if (!Array.isArray(queue) || queue.length === 0) return;
+
+        const remaining = [];
+        for (const item of queue) {
+          const result = await sendSinglePost(item.payload);
+          if (!result.ok) {
+            remaining.push(item);
+          }
+        }
+        localStorage.setItem(STORAGE_KEYS.PENDING_SYNC, JSON.stringify(remaining));
+      } catch (e) {
+        // Aman
+      }
+    }
+
+    async function postToAppsScript(payload) {
+      if (!APP_CONFIG.SHEET_API_URL) return null;
+      await flushPendingSyncQueue();
+      const result = await sendSinglePost(payload);
+      if (!result.ok) {
+        queuePendingSync(payload);
+      }
+      return result.json;
     }
 
     async function syncExternalDatabases(showFeedback = false) {
       loadLocalCaches();
+      await flushPendingSyncQueue();
 
       const staffBadge = document.getElementById("staff-sync-badge");
       const marriageBadge = document.getElementById("marriage-sync-status");
@@ -1628,7 +1697,7 @@
               : (Array.isArray(json?.data) ? json.data : null);
 
             if (Array.isArray(marriageRows)) {
-              MARRIAGE_DATABASE = marriageRows.map((row, index) => {
+              const cloudMarriage = marriageRows.map((row, index) => {
                 const rawDate = normalizeSheetDate(row.tanggal_akad || row.tglAkadRaw || "");
                 const yearVal = rawDate.length >= 4 ? rawDate.substring(0, 4) : String(row.tahun || "2026");
                 return {
@@ -1645,6 +1714,10 @@
                   pdfUrl: String(row.pdf_url || row.pdfUrl || "")
                 };
               });
+
+              const cloudIds = new Set(cloudMarriage.map(m => String(m.id)));
+              const localOnly = MARRIAGE_DATABASE.filter(m => !cloudIds.has(String(m.id)) && Number(m.id) > 100000);
+              MARRIAGE_DATABASE = [...localOnly, ...cloudMarriage];
               syncedFromCloud = true;
             }
 
@@ -1667,7 +1740,7 @@
             }
 
             if (Array.isArray(json?.waqaf)) {
-              WAQAF_DATABASE = json.waqaf.map((row, index) => {
+              const cloudWaqaf = json.waqaf.map((row, index) => {
                 const rawDate = normalizeSheetDate(row.tanggal_ikrar || row.tglIkrarRaw || "");
                 return {
                   id: String(row.id || `${index + 1}`),
@@ -1684,6 +1757,10 @@
                   sertifikatUrl: String(row.sertifikat_url || row.sertifikatUrl || "")
                 };
               });
+
+              const cloudWaqafIds = new Set(cloudWaqaf.map(w => String(w.id)));
+              const localOnlyWaqaf = WAQAF_DATABASE.filter(w => !cloudWaqafIds.has(String(w.id)) && Number(w.id) > 100000);
+              WAQAF_DATABASE = [...localOnlyWaqaf, ...cloudWaqaf];
               syncedFromCloud = true;
             }
 
@@ -1720,9 +1797,9 @@
     }
 
     /**
-     * =====================================================================
-     * 3. PENCARIAN DATA PERNIKAHAN & UNDUH PDF
-     * =====================================================================
+- =====================================================================
+- 3. PENCARIAN DATA PERNIKAHAN & UNDUH PDF
+- =====================================================================
      */
     function setStatusFilter(status, btn) {
       currentStatusFilter = status;
@@ -1871,6 +1948,11 @@
               <div class="flex justify-between gap-2"><span class="text-slate-500">Lokasi Akad</span><span class="font-bold text-right">${record.lokasiAkad}</span></div>
               <div class="flex justify-between gap-2"><span class="text-slate-500">Penghulu</span><span class="font-bold text-right">${record.penghulu}</span></div>
               <div class="flex justify-between gap-2"><span class="text-slate-500">Status</span><span class="font-extrabold text-[#1B5E20] text-right">${record.status}</span></div>
+              ${
+                record.pdfUrl && !String(record.pdfUrl).startsWith("data:")
+                  ? `<div class="flex justify-between gap-2"><span class="text-slate-500">Arsip Drive</span><a href="${record.pdfUrl}" target="_blank" rel="noopener noreferrer" class="font-bold text-[#1B5E20] underline text-right">Buka File PDF</a></div>`
+                  : ""
+              }
             </div>
           </div>
         `;
@@ -1983,9 +2065,9 @@
     }
 
     /**
-     * =====================================================================
-     * 4. KALKULATOR ZAKAT MADZHAB SYAFI'I
-     * =====================================================================
+- =====================================================================
+- 4. KALKULATOR ZAKAT MADZHAB SYAFI'I
+- =====================================================================
      */
     function formatRupiah(num) {
       const val = Number.isFinite(Number(num)) ? Math.max(0, Math.round(Number(num))) : 0;
@@ -2114,9 +2196,9 @@
     }
 
     /**
-     * =====================================================================
-     * 5. DAFTAR PEGAWAI KUA KEC. MEKAR BARU
-     * =====================================================================
+- =====================================================================
+- 5. DAFTAR PEGAWAI KUA KEC. MEKAR BARU
+- =====================================================================
      */
     function renderStaffRoster() {
       const grid = document.getElementById("staff-roster-grid");
@@ -2147,9 +2229,9 @@
     }
 
     /**
-     * =====================================================================
-     * 6. DATA & ARSIP WAQAF (PENCARIAN & FILTER DARI TAB 'waqaf')
-     * =====================================================================
+- =====================================================================
+- 6. DATA & ARSIP WAQAF (PENCARIAN & FILTER DARI TAB 'waqaf')
+- =====================================================================
      */
     function resetWaqafSearch() {
       const searchEl = document.getElementById("waqaf-search-input");
@@ -2267,9 +2349,9 @@
     }
 
     /**
-     * =====================================================================
-     * 7. TANYA KUA -> KIRIM KE WHATSAPP 6285111311421
-     * =====================================================================
+- =====================================================================
+- 7. TANYA KUA -> KIRIM KE WHATSAPP 6285111311421
+- =====================================================================
      */
     function sendConsultToWhatsApp(event) {
       event.preventDefault();
@@ -2303,9 +2385,9 @@
     }
 
     /**
-     * =====================================================================
-     * 8. LOGIN PEGAWAI & PANEL KELOLA ARSIP (PERNIKAHAN & WAQAF)
-     * =====================================================================
+- =====================================================================
+- 8. LOGIN PEGAWAI & PANEL KELOLA ARSIP (PERNIKAHAN & WAQAF)
+- =====================================================================
      */
     function restoreStaffSession() {
       try {
@@ -2383,7 +2465,7 @@
           refreshAdminDashboardUI();
           showToast(`Login berhasil: ${currentStaffSession.nama}`);
 
-          postToAppsScript({
+          await postToAppsScript({
             action: "add",
             sheet: "log_login",
             data: {
@@ -2637,7 +2719,7 @@
         resetAdminMarriageForm();
 
         if (targetRecord) {
-          await postToAppsScript({
+          const respJson = await postToAppsScript({
             action: actionName,
             sheet: "pernikahan",
             pdf_base64: pdfBase64ToSend,
@@ -2654,6 +2736,16 @@
               pdf_url: targetRecord.pdfUrl || ""
             }
           });
+
+          const returnedUrl = String(respJson?.pdf_url || respJson?.data?.pdf_url || "").trim();
+          if (returnedUrl) {
+            const foundIdx = MARRIAGE_DATABASE.findIndex(m => String(m.id) === String(targetRecord.id));
+            if (foundIdx !== -1) {
+              MARRIAGE_DATABASE[foundIdx].pdfUrl = returnedUrl;
+              saveLocalCaches();
+              filterMarriageData();
+            }
+          }
         }
 
         showToast(
@@ -3023,7 +3115,7 @@
     }
 
     /**
-     * Inisialisasi aplikasi saat DOM siap
+- Inisialisasi aplikasi saat DOM siap
      */
     window.addEventListener("DOMContentLoaded", () => {
       try {
